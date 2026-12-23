@@ -7,7 +7,7 @@ char D_8005F218[] = "pb??B";
 typedef struct { char c[6]; } S6;
 extern char D_8005F218[];
 extern NsfLevel D_80067588;
-extern s32 D_8006758C, g_DisplayHold, D_8006CBB4, g_PlaybackState, D_8005F3EC;
+extern s32 D_8006758C, g_DisplayHold, D_8006CBB4, g_PlaybackState, g_LevelId;
 void Input_PickDemo(s32 *arg0) {
     char buf[8];
     s32 r = Nsf_CountEntriesOfType(&D_80067588, 0x13);
@@ -15,7 +15,7 @@ void Input_PickDemo(s32 *arg0) {
     *(S6 *)buf = *(S6 *)D_8005F218;
     memset(buf + 6, 0, 2);
     if (r == 0) {
-        t = D_8005F3EC;
+        t = g_LevelId;
         *arg0 = 0x6396347F;
         if (t != 2) {
             D_8006CBB4 = 0;

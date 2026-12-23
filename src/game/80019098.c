@@ -57,7 +57,7 @@ extern u8 *g_LevelHeader;
 extern u8 g_ObjLists;
 extern s32 D_8006CB38;
 extern s32 D_8006CC84;
-extern s32 D_8006CD7C;
+extern s32 g_SpawnIndex;
 extern s32 *D_8006CDF0;
 extern s32 D_8006CDF4;
 extern s32 D_8006CDF8;
@@ -194,7 +194,7 @@ s32 Obj_SpawnEntity(void *arg0, u8 arg1) {
     OBJ(slot)->path_length = Ent_GetPropertyRowLength(obj, ENT_PROP_POSITIONS, 0, ENT_ROW_INDEX) << FIXED_SHIFT;
     func_8001F054((GoolObject *)slot, 0, OBJ(slot)->pos);
     if ((s32)slot == g_Player) {
-        row = g_LevelHeader + D_8006CD7C * ENTITY_POS_ROW_SIZE;
+        row = g_LevelHeader + g_SpawnIndex * ENTITY_POS_ROW_SIZE;
         AT(slot, 0x60, s32) = AT(row, 0x1E8, s32);
         AT(slot, 0x64, s32) = AT(row, 0x1EC, s32);
         AT(slot, 0x68, s32) = AT(row, 0x1F0, s32);

@@ -1,0 +1,10 @@
+# The image and its map, as symbol-constants reads them for the psx-crash port. It takes `type:` func, label and data
+# and `size:`; in the map, splat's other attributes stand after the word `splat`.
+
+[[image]]
+file = "SCUS_941.54"
+symbols = "config/symbol_addrs.txt"
+sections = [
+  { name = "SCUS_941.54", start = 0x80010000, size = 0x4F800, execute = true },
+  { name = ".bss", start = 0x8005F800, size = 0xF9F0, execute = false },
+]

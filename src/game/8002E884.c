@@ -274,7 +274,7 @@ INCLUDE_ASM("asm/nonmatchings/game/8002E884", func_8002E884);
 #endif
 
 extern s32 g_GoolOpcodeHandlers;
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 extern u8 *g_LevelHeader[];
 extern s32 D_8006CB20;
 extern s32 D_8006CB88;
@@ -286,7 +286,7 @@ extern s32 D_8006CBE4;
 void Sys_InitLevel(void) {
     Input_Update();
     D_8006CBA0 = 0;
-    switch (D_8005F3EC) {
+    switch (g_LevelId) {
     case 0x28:
     case 0x29:
     case 0x3B:
@@ -366,7 +366,7 @@ void Sys_InitGame(void) {
 
 #ifdef NON_MATCHING
 extern s32 g_PermFlags[];
-extern s32 D_80069718[];
+extern s32 g_LevelProgress[];
 extern s32 D_8006CB84;
 extern s32 D_8006CC00;
 extern s32 D_8006CC84;
@@ -393,7 +393,7 @@ extern s32 D_8006CC88;
 extern s32 D_8006CC8C;
 extern s32 D_8006CCD4;
 extern s32 D_8006CCD8;
-extern s32 D_8006CD7C;
+extern s32 g_SpawnIndex;
 extern s32 D_8006CDA4;
 extern s32 D_8006CDA8;
 extern s32 D_8006CDC8;
@@ -402,9 +402,9 @@ void Sys_ResetGameInfo(s32 arg0) {
     s32 t;
     s32 *p;
     if (arg0 != 0) {
-        p = D_80069718;
+        p = g_LevelProgress;
         t = D_8006CBEC;
-        D_8006CD7C = 0;
+        g_SpawnIndex = 0;
         D_8006CD20 = 0;
         D_8006CB84 = 0;
         D_8006CC00 = 0;
@@ -444,7 +444,7 @@ INCLUDE_ASM("asm/nonmatchings/game/8002E884", Sys_ResetGameInfo);
 #endif
 
 extern s32 D_80068FE4;
-extern s32 D_80069718[];
+extern s32 g_LevelProgress[];
 extern s32 D_8006CB84;
 extern s32 D_8006CC00;
 extern s32 D_8006CC68;
@@ -491,7 +491,7 @@ void func_8002F228(s32 arg0) {
         D_8006CC84 = -1;
         new_var = (*new_var2) * 2;
         D_8006CDB4 = 0;
-        D_8006CDB8 = (D_80069718[new_var] & 0xF) << 8;
+        D_8006CDB8 = (g_LevelProgress[new_var] & 0xF) << 8;
     }
     func_80029884(0, 0, 0);
     D_80068FE4 = 0;
@@ -599,7 +599,7 @@ void Sys_SaveCheckpoint(GoolObject *arg0, u8 *arg1, s32 arg2, s32 arg3) {
             id = Ent_GetPropertyValue((s32)arg0->entity, ID_38, 0, 0, 0, CALL_FLAGS, 0);
             *(s32 *)(arg1 + 0x38) = id;
             if (id != 0) {
-                D_8006CDB8 = ((D_80069718[*(s32 *)(arg1 + 0x30) * TABLE_ROW_WORDS + id / NIBBLES_PER_WORD]
+                D_8006CDB8 = ((g_LevelProgress[*(s32 *)(arg1 + 0x30) * TABLE_ROW_WORDS + id / NIBBLES_PER_WORD]
                                >> ((id % NIBBLES_PER_WORD) * NIBBLE_BITS)) & NIBBLE_MASK) << VAL_SHIFT;
                 D_8006CDB4 = *(s32 *)(arg1 + 0x38);
             }
@@ -651,7 +651,7 @@ extern s32 D_80060884;
 extern s32 D_800608D0;
 extern s32 D_80060944;
 extern GfxFrame *g_BuildBuffer;
-extern s32 D_8006CB78;
+extern s32 g_ScreenShake;
 extern s32 g_NextFrameFlags;
 extern s32 D_8006CC60;
 void SetGeomScreen(s32);
@@ -672,13 +672,13 @@ void Sys_LoadCheckpoint(u8 *arg0) {
     isSpecial = arg0 == D_800619B8;
     idx = *(s32 *)(arg0 + 0x38);
     if (idx >= 0 && !isSpecial) {
-        word = (u32 *)&D_80069718[*(s32 *)(arg0 + 0x30) * WORDS_PER_ROW + (idx >> 3)];
+        word = (u32 *)&g_LevelProgress[*(s32 *)(arg0 + 0x30) * WORDS_PER_ROW + (idx >> 3)];
         shift = (idx % NIBBLES_PER_WORD) * NIBBLE_BITS;
         if (((*word >> shift) & NIBBLE_MASK) < COUNTER_MAX) {
             *word = *word + (1 << shift);
         }
         idx = *(s32 *)(arg0 + 0x38);
-        D_8006CDB8 = ((D_80069718[*(s32 *)(arg0 + 0x30) * WORDS_PER_ROW + (idx >> 3)]
+        D_8006CDB8 = ((g_LevelProgress[*(s32 *)(arg0 + 0x30) * WORDS_PER_ROW + (idx >> 3)]
                        >> ((idx - (idx >> 3) * NIBBLES_PER_WORD) * NIBBLE_BITS)) & NIBBLE_MASK) << COUNT_SHIFT;
         D_8006CDB4 = *(s32 *)(arg0 + 0x38);
     } else {
@@ -762,7 +762,7 @@ void Sys_LoadCheckpoint(u8 *arg0) {
         }
     }
     D_80060944 = 0;
-    D_8006CB78 = 0;
+    g_ScreenShake = 0;
     D_8005F3B4 = 0;
     g_NextFrameFlags = INIT_ARG_FLAGS;
     if (!isSpecial) {

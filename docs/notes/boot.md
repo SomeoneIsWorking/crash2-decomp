@@ -3,7 +3,7 @@
 Moved from psx-crash `titles/crash2/README.md`. `executable.json` and `entry/facts.cpp` are psx-crash paths.
 
 This title targets North American `SCUS-94154`, executable `SCUS_941.54`.
-psx-crash `titles/crash2/executable.json` owns its exact hashes, PS-X EXE header, game-main, syscall, and VSync facts.
+psx-crash `titles/crash2/executable.json` owns its exact hashes and PS-X EXE header.
 
 Recorded execution and the independent Mednafen CPU agree 34/34 at the first eight calls, including
 game main `0x80049BD4` and `EnterCriticalSection` wrapper `0x80049D1C`. Cause `0x20`, EPC

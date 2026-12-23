@@ -345,7 +345,7 @@ void Obj_UpdatePhysics(void *obj, s32 *arg1, s32 *arg2) {
     if (OBJ(arg0)->status_b & B_TURN_X) {
         OBJ(arg0)->rot[0] = func_8001E3DC(OBJ(arg0)->rot[0], OBJ(arg0)->target_rot[2], FIELD(arg0, OBJ_ANGLE_X_RATE), 0);
     }
-    func_8001A4A4(arg0, (s32 *)((u8 *)arg0 + OBJ_SCALE));
+    Obj_FetchPose(arg0, (s32 *)((u8 *)arg0 + OBJ_SCALE));
     func_8001AA80((GoolObject *)arg0, arg2);
     if (*(s32 *)FIELD(FIELD(arg0, OBJ_EXE), ANIM_FRAME_PTR) != MODE_STOP) {
         OBJ(arg0)->links[GOOL_LINK_COLLIDER] = 0;

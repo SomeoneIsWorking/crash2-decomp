@@ -403,7 +403,7 @@ extern GfxFrame *g_BuildBuffer[];
 #define RETURN_VALUE -0xFF
 
 extern void exit(s32);
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 extern GfxFrame *g_DrawBuffer;
 
 s32 Gfx_AllocFrameBuffers(void) {
@@ -413,7 +413,7 @@ s32 Gfx_AllocFrameBuffers(void) {
     s32 size;
     GfxFrame *entry;
 
-    if (D_8005F3EC == RETAIL_STATE_LOAD) {
+    if (g_LevelId == RETAIL_STATE_LOAD) {
         Save_AllocState();
     }
     Gfx_ResetOt((u8 *)g_BuildBuffer[0]->ot, GFX_OT_LENGTH);
@@ -424,9 +424,9 @@ s32 Gfx_AllocFrameBuffers(void) {
         entry = g_FrameBuffers.frames;
         do {
             size = ENTRY_BUF_BYTES;
-            /* Raw: through the member GCC 2.7.2 schedules the store after the read of D_8005F3EC */
+            /* Raw: through the member GCC 2.7.2 schedules the store after the read of g_LevelId */
             *(s32 *)((u8 *)entry + GFX_FRAME_QUEUE_BUFFER) = shared;
-            if (D_8005F3EC == RETAIL_STATE_PAL) {
+            if (g_LevelId == RETAIL_STATE_PAL) {
                 size = ENTRY_BUF_BYTES_PAL;
             }
             buf = FRAME_PRIMITIVES_ALLOC(size);
@@ -465,7 +465,7 @@ s32 Gfx_FreeFrameBuffers(void) {
             i++;
         } while (i < g_FrameBuffers.count);
     }
-    if (D_8005F3EC == STATE_FLUSH) {
+    if (g_LevelId == STATE_FLUSH) {
         Save_FreeState();
     }
     return RESULT_DONE;
@@ -1384,7 +1384,7 @@ extern s32 D_80060930;
 extern s32 D_80060934;
 extern s32 D_80060938;
 extern NsdLevel *g_LevelHeader;
-extern s32 D_8006CB78;
+extern s32 g_ScreenShake;
 extern s32 D_8006CBAC;
 extern s32 D_8006CC04;
 extern s32 D_8006CC08;
@@ -1487,18 +1487,18 @@ void Gfx_UpdateView(void) {
             dst[i] = src[i];
         }
     }
-    SetGeomOffset(D_8006CC20 + GEOM_OFFSET_X, D_8006CC24 + (D_8006CB78 >> FIXED_SHIFT) + GEOM_OFFSET_Y);
+    SetGeomOffset(D_8006CC20 + GEOM_OFFSET_X, D_8006CC24 + (g_ScreenShake >> FIXED_SHIFT) + GEOM_OFFSET_Y);
     if (g_Paused == 0) {
-        t = D_8006CB78 >> FIXED_SHIFT;
+        t = g_ScreenShake >> FIXED_SHIFT;
         if (t == 0) {
-            D_8006CB78 = 0;
+            g_ScreenShake = 0;
         } else {
             if (t > 0) {
                 a = -t + 1;
             } else {
                 a = ~t;
             }
-            D_8006CB78 = a << FIXED_SHIFT;
+            g_ScreenShake = a << FIXED_SHIFT;
         }
     }
     D_8006CC04 = g_CameraX;

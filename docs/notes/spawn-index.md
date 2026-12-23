@@ -1,6 +1,6 @@
 # The level's spawn index — Crash Bandicoot 2 (`SCUS_941.54`)
 
-`D_8006CD7C` is GOOL global 131 (`g_GoolGlobals` 0x8006CB70 + 131 × 4). `func_8001F9C4` starts a level at the spawn
+`g_SpawnIndex` is GOOL global 131 (`g_GoolGlobals` 0x8006CB70 + 131 × 4). `func_8001F9C4` starts a level at the spawn
 point it names (`NsdLevel.spawns[slot]`), after picking the slot itself for one level.
 
 ## How `func_8001F9C4` picks the slot

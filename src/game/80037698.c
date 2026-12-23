@@ -335,7 +335,7 @@ void Gool_OpMisc(u8 *obj, u32 arg1) {
             PUSH(v);
             return;
         case 21:
-            func_8001A4A4((void *)obj, OBJ(obj)->scale);
+            Obj_FetchPose((void *)obj, OBJ(obj)->scale);
             func_8001AA80((GoolObject *)obj, sp50);
             return;
         default:

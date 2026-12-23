@@ -44,7 +44,7 @@ Statuses: ✅ `re-verified` · 🟡 `re-partial` · 🔬 `in-progress` · ⬜ `t
 - status: re-partial
 - deps: CRASH2-03
 - evidence: Real SCUS_941.54 emits 998 candidates from 270 static seeds with zero overlays under clean psxport `8611d756` (emitter 2026-08-24.2). Generated execution and the independent Mednafen CPU agree 34/34 at each of eight calls: 0x8001144C, 0x800117BC, game main 0x80049BD4, 0x80015614, 0x8004B1B8, 0x8004EC30, 0x8004F1F8, and 0x80049D1C. Call eight is the measured addiu-a0-1/syscall-0 wrapper. At step 85898 the oracle records Cause `0x20` and EPC `0x80049D20`; the shipping HLE retains that record, returns prior IRQ 1, disables delivery, and both CPUs pop the Status mode stack once to resume at `0x80049D24`. Their first post-return state then agrees 34/34 at dynamic BIOS dispatch PC `0xB0`. The 16/16 suite includes altered-frontier, out-of-text seed, 7/8 short-window, repeated-target, altered-register, wrong-syscall-target, and wrong-selector refusals.
-- where: frozen evidence only; the static translator, seeds, and boundary tests were deleted by the execution migration and are not restored. The typed runtime facts it bound live in `titles/crash2/executable.json` and `titles/crash2/entry/facts.cpp`.
+- where: frozen evidence only; the static translator, seeds, and boundary tests were deleted by the execution migration and are not restored. The typed runtime facts it bound live in `titles/crash2/entry/facts.cpp`.
 - gap: Equality is proven from entry through the first post-syscall B0 dispatch boundary. The B0 HLE call itself, later BIOS/hardware boot, frame output, and the remaining 990 emitted bodies are unverified.
 - notes: Static discovery counts are not execution provenance; only nine addresses are execution-proven. No Crash 1/3 seed or address was reused. Preserve this measurement without extending the static path; Crash 2 later reproduces it through Lightrec after Crash 1's gameplay gate.
 
@@ -54,7 +54,7 @@ Statuses: ✅ `re-verified` · 🟡 `re-partial` · 🔬 `in-progress` · ⬜ `t
 - status: re-partial
 - deps: CRASH2-01
 - evidence: Verified SCUS_941.54 contains canonical libetc VSync at `[0x8004A484,0x8004A5CC)`. The tracked body SHA-256 is `25097695f5ebd26728662b7989487b139e140ccf2129a14df10b30a003865b4e`. The executable gate retains altered entry/body controls, and the exact-pinned asset-free contract test proves the production platform owner returns a typed `FrameBoundary`.
-- where: `titles/crash2/executable.json`, `game/frame/frame_driver.*`, `crash::Runtime::registerOverrides` (`StockVSync`)
+- where: `titles/crash2/entry/facts.cpp`, `game/frame/frame_driver.*`, `crash::Runtime::registerOverrides` (`StockVSync`)
 - gap: Reached live through Lightrec at both GpuUpdate sites (CRASH2-FRAME).
 - notes: The address is a Crash 2 fact; neither Crash 1 nor Crash 3 addresses are reusable.
 
@@ -62,7 +62,7 @@ Statuses: ✅ `re-verified` · 🟡 `re-partial` · 🔬 `in-progress` · ⬜ `t
 - status: re-verified
 - deps: CRASH2-04, CRASH2-VSYNC
 - evidence: CoreLoop `[0x80011800,0x80011E24)` resumes at `0x80011848`; GpuUpdate `[0x8001645C,0x80016A60)` waits at `0x80016838`/`0x80016868`; the empty stub `[0x80011E90,0x80011E98)` called at the loop end returns to `0x80011DC4` and ends the host frame. Runs to the hub and levels (CRASH2-JIT-01).
-- where: `titles/crash2/executable.json` `runtime.native_frame`, `game/frame/frame_driver.*`
+- where: `titles/crash2/entry/facts.cpp`, `game/frame/frame_driver.*`
 - gap: none for the frame step.
 - notes: The stub boundary is Crash 2's; Crash 1 and 3 end at the GpuUpdate return.
 

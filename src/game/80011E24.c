@@ -13,20 +13,20 @@ extern void *D_80062A38;
 
 void Gfx_SetDefaultSceneMode(void) {
     if (D_8005F17C == 0) {
-        D_80062A2C = &func_80042420;
-        D_80062A30 = &func_800426A0;
-        D_80062A34 = &func_80042548;
-        D_80062A38 = &func_80042818;
+        D_80062A2C = &Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = &Gfx_WorldDefaultProjectQuad;
+        D_80062A34 = &Gfx_WorldDefaultDrawTriangle;
+        D_80062A38 = &Gfx_WorldDefaultDrawQuad;
     }
 }
 
 void func_80011E80(void) {
 }
 
-void func_80011E88(void) {
+void Sys_BeforeDrawObjects(void) {
 }
 
-void func_80011E90(void) {
+void Sys_AfterFrame(void) {
 }
 
 extern char D_8005F3F4[];

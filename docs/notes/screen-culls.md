@@ -11,8 +11,8 @@ polygon's projector by `jr $t9` through scratchpad 0xA8 (triangles) or 0xAC (qua
 + 0x18; the projector reaches the draw step by `jr $a2` through 0x64 and 0x68. None of these steps is called: they
 are jumped to with `$ra` holding data.
 
-The default mode's projectors (`Gfx_SetDefaultSceneMode` stores them) are `func_80042420` (triangle) and
-`func_800426A0` (quad). After RTPT each loads the bound into `$ra` (0x800424B4, 0x80042748) and rejects the polygon,
+The default mode's projectors (`Gfx_SetDefaultSceneMode` stores them) are `Gfx_WorldDefaultProjectTriangle` (triangle) and
+`Gfx_WorldDefaultProjectQuad` (quad). After RTPT each loads the bound into `$ra` (0x800424B4, 0x80042748) and rejects the polygon,
 branching to the loop's next entry (0x80042390), when every corner is past the same edge:
 
 - both halves at once: `nor((s0 - b) | (s1 - b) | (s2 - b))` has the lane's sign set when each corner's x (low

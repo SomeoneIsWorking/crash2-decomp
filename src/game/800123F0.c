@@ -1662,7 +1662,7 @@ extern int printf(const char *, ...);
 extern char D_80010110[];
 extern Unk8005B1E0 D_8005B1E0[];
 extern s32 g_Player;
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 extern s32 g_LevelRequest;
 extern s32 D_8006903C[];
 
@@ -1690,7 +1690,7 @@ s32 Nsf_OpenLevel(NsfLevel *arg0, s32 arg1) {
     }
     g_LevelRequest = -1;
     g_Player = 0;
-    D_8005F3EC = arg1;
+    g_LevelId = arg1;
     arg0->is_open = 1;
     arg0->unk_A2C = 0;
     arg0->unk_A28 = 0;

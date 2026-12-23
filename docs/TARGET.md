@@ -168,7 +168,7 @@ and no node with children sits past every axis's halvings; sizes reach 15,221 (a
 header does) and origins lie between -234,962 and 417,902 (shifted by 8 they still fit a word).
 
 A camera path's property 0x1B5 sets the streaks `Gfx_DrawStreaks` draws, which
-`func_80020A24` alone interpolates into `D_80062A6C` to `D_80062A90`: on the disc, 490 rows of 6 signed halfwords in 6
+`func_80020A24` alone interpolates into `g_StreakScroll` to `D_80062A90`: on the disc, 490 rows of 6 signed halfwords in 6
 NSF files, the fourth (the count) 1 to 1,500, the fifth (the box's y offset) -4,000 to 0, the sixth (the slot in the
 ordering table) 10 to 1,904. Property 0x2AA sets the dots `func_80045218` draws (`D_80062A94` to `D_80062AA0`): 65 rows
 of 4, the count always 1,000, the y offset 0 to 2,000, the slot 0 to 900, the y shift 0 to 2.
@@ -190,7 +190,7 @@ list, the frame being built, `D_80062A18` and the textures' clock `D_80060944`).
 - A polygon's material is its first word's low byte and its second's low 4 bits: 0 draws it shaded only (G3, G4),
   otherwise textured (GT3, GT4, opaque unless the texture's page blends). Bit 11 makes it an animation's index: a frame
   by the clock, or (bit 31 of the animation's word) a level by the polygon's depth, 2 bits a level at a shift from the
-  byte table at `D_8005C724`, which the renderer copies to the scratchpad at 0xD0 (and reads past for the farthest
+  byte table at `g_WorldDepthShifts`, which the renderer copies to the scratchpad at 0xD0 (and reads past for the farthest
   polygons: "Code addresses read as data").
 - The polygons come sorted, far first: the ordering table is built from its top slot down, a polygon linked into the
   lowest slot so far unless its own depth's slot is lower, the slots between linked to the ones above.
@@ -324,10 +324,10 @@ equivalent track").
 ## Code addresses read as data
 
 One handwritten renderer reads bytes of code addresses, so what it draws depends on where the code sits. The renderer
-entry `func_80042818` (one of `func_80042420`'s, which `func_80011E24` stores) picks a polygon's texture level by its
+entry `Gfx_WorldDefaultDrawQuad` (one of `Gfx_WorldDefaultProjectTriangle`'s, which `func_80011E24` stores) picks a polygon's texture level by its
 depth: `(SZ1 + SZ2 + SZ3) >> 11` indexes a byte table at scratchpad 0xD0, and the byte is a shift (`srlv`, its low 5
 bits) that selects 2 bits of a texture word, which pick the 12-byte entry the polygon is drawn with. `Gfx_DrawWorlds`
-copies the table there, 32 bytes from `D_8005C724` (shifts 29 down to 15), but the index can reach 95 with three far
+copies the table there, 32 bytes from `g_WorldDepthShifts` (shifts 29 down to 15), but the index can reach 95 with three far
 vertices. Past 0xEF the scratchpad holds what `Gool_InitScratchpad` copied from 0x60 on, `g_GoolOpcodeHandlers`, the
 handwritten GOOL operations' addresses: index 36 reads 0xF4, the low byte of entry 37, `D_8003A704`, a shift of 4 in
 retail.
@@ -335,7 +335,7 @@ retail.
 Evidence (`tools/run_game.py --schedule turtle-woods`, PCSX-Redux on the game clock):
 
 - The equivalent build differs from retail from game frame 3,524, first in the heap at 0x8007A770, a polygon of the rain
-  `func_80042818` writes from `0x800428F8`, the entry's second word 0x0211207F in retail, 0x0213207F there.
+  `Gfx_WorldDefaultDrawQuad` writes from `0x800428F8`, the entry's second word 0x0211207F in retail, 0x0213207F there.
 - The equivalent build's C at the retail data addresses and its handwritten code 0x14 bytes earlier differs at the same
   frame; `.data` moved alone doesn't, nor the code moved by 0x20 bytes (the low 5 bits of the byte kept), while 0x8,
   0x10 and 0x14 do.
@@ -346,7 +346,7 @@ Evidence (`tools/run_game.py --schedule turtle-woods`, PCSX-Redux on the game cl
   put back after it), the shifted build displays retail's image at every one of the 6,001 game frames.
 
 A build that moves the handwritten GOOL operations draws far polygons with other texture bits; an equivalent rewrite of
-`func_80042818` reproduces retail only by reading the same bytes past the table. The equivalent build keeps the
+`Gfx_WorldDefaultDrawQuad` reproduces retail only by reading the same bytes past the table. The equivalent build keeps the
 table's entries: its C defines the GOOL operations' labels at their retail addresses (`RETAIL_ADDRESS` in
 `src/game/80039D2C.c`), so the table and its copy hold retail's words wherever the code lies, and `Gool_Interpret`
 runs each opcode's operation itself, not through the table.

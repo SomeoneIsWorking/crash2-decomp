@@ -1536,7 +1536,7 @@ s32 Save_Checksum(s32 *arg0, s32 arg1) {
     return sum;
 }
 
-extern s32 D_80069718[];
+extern s32 g_LevelProgress[];
 
 s32 Save_StoreSlot(s32 arg0) {
     s32 *a1;
@@ -1553,7 +1553,7 @@ s32 Save_StoreSlot(s32 arg0) {
     *(s32 *)(base + 4) = 0;
     a1 = (s32 *)(base + 0x60);
     a3 = 0;
-    a2 = D_80069718;
+    a2 = g_LevelProgress;
     do {
         a0 = 0;
         v1 = a2;
@@ -1612,7 +1612,7 @@ s32 Save_LoadSlot(s32 arg0) {
     base = (char *)g_SaveState + (arg0 * 0x2A4 + 0x6F4);
     src = (s32 *)(base + 0x60);
     i = 0;
-    row = D_80069718;
+    row = g_LevelProgress;
     src = (s32 *)(base + 0x60);
     do {
         j = 0;

@@ -16,8 +16,8 @@ CdSync = 0x80046AE0; // type:func
 CdReady = 0x80046B00; // type:func
 CdSyncCallback = 0x80046B20; // type:func
 CdReadyCallback = 0x80046B38; // type:func
-CdControl = 0x80046B50; // type:func
-CdControlF = 0x80046C88; // type:func
+CdControl = 0x80046B50; // type:func size:0x138
+CdControlF = 0x80046C88; // type:func size:0x12C
 CdControlB = 0x80046DB4; // type:func
 CdMix = 0x80046EF8; // type:func
 CdGetSector = 0x80046F18; // type:func
@@ -27,14 +27,14 @@ CdDataSync = 0x80046F7C; // type:func
 CdIntToPos = 0x80046F9C; // type:func
 CdPosToInt = 0x800470A0; // type:func
 getintr = 0x80047120; // type:func
-CD_sync = 0x800476A8; // type:func
+CD_sync = 0x800476A8; // type:func size:0x280
 CD_ready = 0x80047928; // type:func
 CD_cw = 0x80047BF4; // type:func
 CD_vol = 0x80048010; // type:func
 CD_flush = 0x80048098; // type:func
 CD_initvol = 0x80048178; // type:func
 CD_initintr = 0x8004826C; // type:func
-CD_init = 0x800482BC; // type:func
+CD_init = 0x800482BC; // type:func size:0x1EC
 CD_datasync = 0x800484A8; // type:func
 CD_getsector = 0x80048614; // type:func
 CD_getsector2 = 0x80048714; // type:func
@@ -44,8 +44,8 @@ cb_read = 0x800488F8; // type:func
 cb_data = 0x80048BC8; // type:func
 cd_read_retry = 0x80048CC4; // type:func
 CdReadBreak = 0x80048ED8; // type:func
-CdRead = 0x80048F74; // type:func
-CdReadSync = 0x80049078; // type:func
+CdRead = 0x80048F74; // type:func size:0x104
+CdReadSync = 0x80049078; // type:func size:0xCC
 CdReadCallback = 0x80049144; // type:func
 CdReadMode = 0x8004915C; // type:func
 exit = 0x80049174; // type:func
@@ -65,7 +65,7 @@ sprintf = 0x80049254; // type:func
 memchr = 0x80049AB0; // type:func
 memmove = 0x80049AC0; // type:func
 __SN_ENTRY_POINT = 0x80049B2C; // type:func
-__main = 0x80049BD4; // type:func
+__main = 0x80049BD4; // type:func size:0x70
 __do_global_dtors = 0x80049C44; // type:func
 _bu_init = 0x80049CAC; // type:func
 DeliverEvent = 0x80049CBC; // type:func
@@ -113,7 +113,7 @@ FlushCache = 0x8004A354; // type:func
 _SendPAD = 0x8004A364; // type:func
 _send_pad = 0x8004A38C; // type:func
 _remove_ChgclrPAD = 0x8004A424; // type:func
-VSync = 0x8004A484; // type:func
+VSync = 0x8004A484; // type:func size:0x148
 v_wait = 0x8004A5CC; // type:func
 ChangeClearRCnt = 0x8004A668; // type:func
 ResetCallback = 0x8004A678; // type:func
@@ -243,8 +243,8 @@ _addque2 = 0x8004E100; // type:func
 _exeque = 0x8004E3E0; // type:func
 _reset = 0x8004E6CC; // type:func
 _sync = 0x8004E828; // type:func
-set_alarm = 0x8004E970; // type:func
-get_alarm = 0x8004E9A4; // type:func
+set_alarm = 0x8004E970; // type:func size:0x34
+get_alarm = 0x8004E9A4; // type:func size:0x16C
 _version = 0x8004EB10; // type:func
 memset_sys = 0x8004EBEC; // type:func
 GPU_cw = 0x8004EC18; // type:func
@@ -467,72 +467,108 @@ D_8005F288 = 0x8005F288; // size:0x6
 // Entries into handwritten code that other files reach: a counter word between two functions, and the GTE routine
 // func_80042420's entry points, which func_80011E24 stores as function pointers
 // incremented by the handler func_80015614 attaches with OpenEvent to root counter 2's interrupt, set by SetRCnt to a target of 0x1000
-g_TimerTicks = 0x8003BEA4; // type:s32
-func_80042420 = 0x80042420; // type:func
-func_80042548 = 0x80042548; // type:func
-func_800426A0 = 0x800426A0; // type:func
-func_80042818 = 0x80042818; // type:func
+g_TimerTicks = 0x8003BEA4; // splat type:s32
+// world renderer (docs/notes/world-renderer.md): the triangle projector of the default mode
+Gfx_WorldDefaultProjectTriangle = 0x80042420; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the default mode
+Gfx_WorldDefaultDrawTriangle = 0x80042548; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad projector of the default mode
+Gfx_WorldDefaultProjectQuad = 0x800426A0; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the default mode
+Gfx_WorldDefaultDrawQuad = 0x80042818; // type:func
 // a routine of its own after func_80045218's return, whose address func_8003DED8 and func_8003ED14 store in the
 // scratchpad (0x130 past $v1) for their renderers to call
 func_800454A4 = 0x800454A4; // type:func
 // the world renderer's modes' entries, which func_80011E24 and func_80020A24 store in the scene (D_80062A28 to
 // D_80062A38) for func_80041E5C: each mode's setup, triangle and quad projectors, triangle and quad drawers
-func_80042698 = 0x80042698; // type:func
-func_8004299C = 0x8004299C; // type:func
-func_80042AB8 = 0x80042AB8; // type:func
-func_80042B44 = 0x80042B44; // type:func
-func_80042B7C = 0x80042B7C; // type:func
-func_80042C2C = 0x80042C2C; // type:func
-func_80042C70 = 0x80042C70; // type:func
-func_80042E84 = 0x80042E84; // type:func
-func_80042F08 = 0x80042F08; // type:func
-func_8004399C = 0x8004399C; // type:func
-func_800439D4 = 0x800439D4; // type:func
-func_80043A84 = 0x80043A84; // type:func
-func_80043B5C = 0x80043B5C; // type:func
-func_80043B74 = 0x80043B74; // type:func
-func_80043C2C = 0x80043C2C; // type:func
-func_80043C48 = 0x80043C48; // type:func
-func_80043D34 = 0x80043D34; // type:func
-func_80043D54 = 0x80043D54; // type:func
-func_80043D84 = 0x80043D84; // type:func
-func_80043EA0 = 0x80043EA0; // type:func size:0x16C
-func_80044980 = 0x80044980; // type:func
-func_800449B0 = 0x800449B0; // type:func
-func_80044A04 = 0x80044A04; // type:func
-func_80044A70 = 0x80044A70; // type:func
-func_80044E48 = 0x80044E48; // type:func
-func_80044EC0 = 0x80044EC0; // type:func
-func_8004599C = 0x8004599C; // type:func
-func_800459A8 = 0x800459A8; // type:func
-func_80045AB4 = 0x80045AB4; // type:func
-func_80045C18 = 0x80045C18; // type:func
-func_80045D88 = 0x80045D88; // type:func
-func_80045F40 = 0x80045F40; // type:func
+// world renderer (docs/notes/world-renderer.md): keeps the first corner's vector at scratchpad 0x1B4, then falls into the default quad projector; the lamps and glow modes' quad projector
+Gfx_WorldDefaultProjectQuadKeepFirst = 0x80042698; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the sway mode
+Gfx_WorldSwaySetup = 0x8004299C; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle projector of the sway mode
+Gfx_WorldSwayProjectTriangle = 0x80042AB8; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the sway mode
+Gfx_WorldSwayDrawTriangle = 0x80042B44; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad projector of the sway mode
+Gfx_WorldSwayProjectQuad = 0x80042B7C; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the sway mode
+Gfx_WorldSwayDrawQuad = 0x80042C2C; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the lamps mode
+Gfx_WorldLampSetup = 0x80042C70; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the lamps mode
+Gfx_WorldLampDrawTriangle = 0x80042E84; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the lamps mode
+Gfx_WorldLampDrawQuad = 0x80042F08; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the depth fog mode
+Gfx_WorldDepthFogSetup = 0x8004399C; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the depth fog mode
+Gfx_WorldDepthFogDrawTriangle = 0x800439D4; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the depth fog mode
+Gfx_WorldDepthFogDrawQuad = 0x80043A84; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the waves mode
+Gfx_WorldWaveSetup = 0x80043B5C; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle projector of the waves mode
+Gfx_WorldWaveProjectTriangle = 0x80043B74; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the waves mode
+Gfx_WorldWaveDrawTriangle = 0x80043C2C; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad projector of the waves mode
+Gfx_WorldWaveProjectQuad = 0x80043C48; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the waves mode
+Gfx_WorldWaveDrawQuad = 0x80043D34; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the pulse mode
+Gfx_WorldPulseSetup = 0x80043D54; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the pulse mode
+Gfx_WorldPulseDrawTriangle = 0x80043D84; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the pulse mode
+Gfx_WorldPulseDrawQuad = 0x80043EA0; // type:func size:0x16C
+// world renderer (docs/notes/world-renderer.md): the setup of the tint mode
+Gfx_WorldTintSetup = 0x80044980; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the tint mode
+Gfx_WorldTintDrawTriangle = 0x800449B0; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the tint mode
+Gfx_WorldTintDrawQuad = 0x80044A04; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the glow mode
+Gfx_WorldGlowSetup = 0x80044A70; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the glow mode
+Gfx_WorldGlowDrawTriangle = 0x80044E48; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the glow mode
+Gfx_WorldGlowDrawQuad = 0x80044EC0; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the fog mode
+Gfx_WorldFogSetup = 0x8004599C; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle drawer of the fog mode
+Gfx_WorldFogDrawTriangle = 0x800459A8; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad drawer of the fog mode
+Gfx_WorldFogDrawQuad = 0x80045AB4; // type:func
+// world renderer (docs/notes/world-renderer.md): the setup of the light mode
+Gfx_WorldLightSetup = 0x80045C18; // type:func
+// world renderer (docs/notes/world-renderer.md): the triangle projector of the light mode
+Gfx_WorldLightProjectTriangle = 0x80045D88; // type:func
+// world renderer (docs/notes/world-renderer.md): the quad projector of the light mode
+Gfx_WorldLightProjectQuad = 0x80045F40; // type:func
 
 // Game constants in .rodata: GCC 2.7.2 writes them before the functions, so each file includes them with INCLUDE_RODATA
 // rather than with the function that reads them (docs/TARGET.md, "The game's read-only data")
-D_80010000 = 0x80010000; // force_not_migration:True
-D_80010010 = 0x80010010; // force_not_migration:True
-D_80010020 = 0x80010020; // force_not_migration:True
-D_80010038 = 0x80010038; // force_not_migration:True
-D_80010044 = 0x80010044; // force_not_migration:True
-D_80010054 = 0x80010054; // force_not_migration:True
-D_800100D0 = 0x800100D0; // force_not_migration:True
-D_800100F0 = 0x800100F0; // force_not_migration:True
-D_80010110 = 0x80010110; // force_not_migration:True
-D_80010380 = 0x80010380; // force_not_migration:True
-D_800103C0 = 0x800103C0; // force_not_migration:True
-D_80010400 = 0x80010400; // force_not_migration:True
-D_8001067C = 0x8001067C; // force_not_migration:True
-D_8001068C = 0x8001068C; // force_not_migration:True
+D_80010000 = 0x80010000; // splat force_not_migration:True
+D_80010010 = 0x80010010; // splat force_not_migration:True
+D_80010020 = 0x80010020; // splat force_not_migration:True
+D_80010038 = 0x80010038; // splat force_not_migration:True
+D_80010044 = 0x80010044; // splat force_not_migration:True
+D_80010054 = 0x80010054; // splat force_not_migration:True
+D_800100D0 = 0x800100D0; // splat force_not_migration:True
+D_800100F0 = 0x800100F0; // splat force_not_migration:True
+D_80010110 = 0x80010110; // splat force_not_migration:True
+D_80010380 = 0x80010380; // splat force_not_migration:True
+D_800103C0 = 0x800103C0; // splat force_not_migration:True
+D_80010400 = 0x80010400; // splat force_not_migration:True
+D_8001067C = 0x8001067C; // splat force_not_migration:True
+D_8001068C = 0x8001068C; // splat force_not_migration:True
 // "BASCUS-94154", the product code the game's save names start with (Save_IsGameFile, Save_WriteFile)
-g_SaveProductCode = 0x8001069C; // force_not_migration:True
-D_800106AC = 0x800106AC; // force_not_migration:True
+g_SaveProductCode = 0x8001069C; // splat force_not_migration:True
+D_800106AC = 0x800106AC; // splat force_not_migration:True
 // "Crash Bandicoot 2", the title Save_WriteFile writes into a save's header
-g_SaveTitle = 0x800106C4; // force_not_migration:True
-D_80010750 = 0x80010750; // force_not_migration:True
-D_80010804 = 0x80010804; // force_not_migration:True
+g_SaveTitle = 0x800106C4; // splat force_not_migration:True
+D_80010750 = 0x80010750; // splat force_not_migration:True
+D_80010804 = 0x80010804; // splat force_not_migration:True
 
 // Addresses .data holds that splat finds no symbol at: with one, the word is relocated in every build, the equivalent
 // track's included (docs/WORKFLOW.md). configure.py stops on a number of the split left pointing into the image
@@ -577,89 +613,89 @@ D_80010E58 = 0x80010E58;
 // it is given unless the function has a size: with theirs, each stays whole and its entries are alternative labels
 // Crash2Recomp's GOOL main loop: loads pc 0xC0, sp 0xBC, fp 0xC4 and the two entries' pools, then fetches each word at pc and jumps through g_GoolOpcodeHandlers by word >> 24; Gool_ChangeState, Gool_SendEvent, Obj_Update and func_8001D22C run it
 Gool_Interpret = 0x8003A014; // type:func size:0x66C
-D_8003A06C = 0x8003A06C; // type:alabel
-D_8003A0D4 = 0x8003A0D4; // type:alabel
-D_8003A0F8 = 0x8003A0F8; // type:alabel
-D_8003A11C = 0x8003A11C; // type:alabel
-D_8003A144 = 0x8003A144; // type:alabel
-D_8003A16C = 0x8003A16C; // type:alabel
-D_8003A194 = 0x8003A194; // type:alabel
-D_8003A1B4 = 0x8003A1B4; // type:alabel
-D_8003A1DC = 0x8003A1DC; // type:alabel
-D_8003A200 = 0x8003A200; // type:alabel
-D_8003A228 = 0x8003A228; // type:alabel
-D_8003A24C = 0x8003A24C; // type:alabel
-D_8003A274 = 0x8003A274; // type:alabel
-D_8003A298 = 0x8003A298; // type:alabel
-D_8003A2C0 = 0x8003A2C0; // type:alabel
-D_8003A2E0 = 0x8003A2E0; // type:alabel
-D_8003A304 = 0x8003A304; // type:alabel
-D_8003A328 = 0x8003A328; // type:alabel
-D_8003A354 = 0x8003A354; // type:alabel
-D_8003A3C0 = 0x8003A3C0; // type:alabel
-D_8003A3DC = 0x8003A3DC; // type:alabel
-D_8003A3FC = 0x8003A3FC; // type:alabel
-D_8003A42C = 0x8003A42C; // type:alabel
-D_8003A46C = 0x8003A46C; // type:alabel
-D_8003A4A4 = 0x8003A4A4; // type:alabel
-D_8003A4E8 = 0x8003A4E8; // type:alabel
-D_8003A510 = 0x8003A510; // type:alabel
-D_8003A530 = 0x8003A530; // type:alabel
-D_8003A564 = 0x8003A564; // type:alabel
-D_8003A58C = 0x8003A58C; // type:alabel
-D_8003A5E8 = 0x8003A5E8; // type:alabel
-D_8003A618 = 0x8003A618; // type:alabel
-D_8003A640 = 0x8003A640; // type:alabel
-D_8003A66C = 0x8003A66C; // type:alabel
+D_8003A06C = 0x8003A06C; // splat type:alabel
+D_8003A0D4 = 0x8003A0D4; // splat type:alabel
+D_8003A0F8 = 0x8003A0F8; // splat type:alabel
+D_8003A11C = 0x8003A11C; // splat type:alabel
+D_8003A144 = 0x8003A144; // splat type:alabel
+D_8003A16C = 0x8003A16C; // splat type:alabel
+D_8003A194 = 0x8003A194; // splat type:alabel
+D_8003A1B4 = 0x8003A1B4; // splat type:alabel
+D_8003A1DC = 0x8003A1DC; // splat type:alabel
+D_8003A200 = 0x8003A200; // splat type:alabel
+D_8003A228 = 0x8003A228; // splat type:alabel
+D_8003A24C = 0x8003A24C; // splat type:alabel
+D_8003A274 = 0x8003A274; // splat type:alabel
+D_8003A298 = 0x8003A298; // splat type:alabel
+D_8003A2C0 = 0x8003A2C0; // splat type:alabel
+D_8003A2E0 = 0x8003A2E0; // splat type:alabel
+D_8003A304 = 0x8003A304; // splat type:alabel
+D_8003A328 = 0x8003A328; // splat type:alabel
+D_8003A354 = 0x8003A354; // splat type:alabel
+D_8003A3C0 = 0x8003A3C0; // splat type:alabel
+D_8003A3DC = 0x8003A3DC; // splat type:alabel
+D_8003A3FC = 0x8003A3FC; // splat type:alabel
+D_8003A42C = 0x8003A42C; // splat type:alabel
+D_8003A46C = 0x8003A46C; // splat type:alabel
+D_8003A4A4 = 0x8003A4A4; // splat type:alabel
+D_8003A4E8 = 0x8003A4E8; // splat type:alabel
+D_8003A510 = 0x8003A510; // splat type:alabel
+D_8003A530 = 0x8003A530; // splat type:alabel
+D_8003A564 = 0x8003A564; // splat type:alabel
+D_8003A58C = 0x8003A58C; // splat type:alabel
+D_8003A5E8 = 0x8003A5E8; // splat type:alabel
+D_8003A618 = 0x8003A618; // splat type:alabel
+D_8003A640 = 0x8003A640; // splat type:alabel
+D_8003A66C = 0x8003A66C; // splat type:alabel
 // Gool_Interpret's routine for GOOL opcode 34 (its table entry calls it and pushes its result): B moved towards A by a speed (0x100, or the stack's top for the operand 0xBF0); CrashEdit's GOOL instruction list names opcode 34 SEEK
 Gool_Seek = 0x8003A680; // type:func size:0x98
-D_8003A704 = 0x8003A704; // type:alabel
+D_8003A704 = 0x8003A704; // splat type:alabel
 // Gool_Interpret's routine for GOOL opcode 37: an angle (12 bits) moved towards another the short way by a speed times the frame's length; CrashEdit's GOOL instruction list names opcode 37 DSEK
 Gool_SeekAngle = 0x8003A718; // type:func size:0xB4
-D_8003A7B8 = 0x8003A7B8; // type:alabel
+D_8003A7B8 = 0x8003A7B8; // splat type:alabel
 // Gool_Interpret's routine for GOOL opcode 19: the word at B's address moved by a speed, back by twice the speed less A past A; CrashEdit's GOOL instruction list names opcode 19 LOOP, loop(L, R, 0x100)
 Gool_Loop = 0x8003A7CC; // type:func size:0x1EC
-D_8003A870 = 0x8003A870; // type:alabel
-D_8003A89C = 0x8003A89C; // type:alabel
-D_8003A8C8 = 0x8003A8C8; // type:alabel
-D_8003A8F8 = 0x8003A8F8; // type:alabel
-D_8003A904 = 0x8003A904; // type:alabel
-D_8003A910 = 0x8003A910; // type:alabel
-D_8003A940 = 0x8003A940; // type:alabel
-D_8003A970 = 0x8003A970; // type:alabel
-D_8003A994 = 0x8003A994; // type:alabel
+D_8003A870 = 0x8003A870; // splat type:alabel
+D_8003A89C = 0x8003A89C; // splat type:alabel
+D_8003A8C8 = 0x8003A8C8; // splat type:alabel
+D_8003A8F8 = 0x8003A8F8; // splat type:alabel
+D_8003A904 = 0x8003A904; // splat type:alabel
+D_8003A910 = 0x8003A910; // splat type:alabel
+D_8003A940 = 0x8003A940; // splat type:alabel
+D_8003A970 = 0x8003A970; // splat type:alabel
+D_8003A994 = 0x8003A994; // splat type:alabel
 func_8003A9B8 = 0x8003A9B8; // type:func size:0x49C
-D_8003AA14 = 0x8003AA14; // type:alabel
-D_8003AA44 = 0x8003AA44; // type:alabel
-D_8003AA74 = 0x8003AA74; // type:alabel
-D_8003AA80 = 0x8003AA80; // type:alabel
-D_8003AA8C = 0x8003AA8C; // type:alabel
-D_8003AA98 = 0x8003AA98; // type:alabel
-D_8003AAA4 = 0x8003AAA4; // type:alabel
-D_8003AAB0 = 0x8003AAB0; // type:alabel
-D_8003AABC = 0x8003AABC; // type:alabel
-D_8003AAC8 = 0x8003AAC8; // type:alabel
-D_8003AAD4 = 0x8003AAD4; // type:alabel
-D_8003AAEC = 0x8003AAEC; // type:alabel
-D_8003AB64 = 0x8003AB64; // type:alabel
-D_8003ABE8 = 0x8003ABE8; // type:alabel
-D_8003AC98 = 0x8003AC98; // type:alabel
-D_8003ACB4 = 0x8003ACB4; // type:alabel
-D_8003ACE4 = 0x8003ACE4; // type:alabel
-D_8003AD08 = 0x8003AD08; // type:alabel
-D_8003AD14 = 0x8003AD14; // type:alabel
-D_8003AD3C = 0x8003AD3C; // type:alabel
-D_8003AD68 = 0x8003AD68; // type:alabel
-D_8003AD74 = 0x8003AD74; // type:alabel
-D_8003AD80 = 0x8003AD80; // type:alabel
-D_8003AD8C = 0x8003AD8C; // type:alabel
-D_8003AD98 = 0x8003AD98; // type:alabel
-D_8003ADA4 = 0x8003ADA4; // type:alabel
-D_8003ADD8 = 0x8003ADD8; // type:alabel
-D_8003AE24 = 0x8003AE24; // type:alabel
-D_8003AE30 = 0x8003AE30; // type:alabel
-D_8003AE3C = 0x8003AE3C; // type:alabel
-D_8003AE48 = 0x8003AE48; // type:alabel
+D_8003AA14 = 0x8003AA14; // splat type:alabel
+D_8003AA44 = 0x8003AA44; // splat type:alabel
+D_8003AA74 = 0x8003AA74; // splat type:alabel
+D_8003AA80 = 0x8003AA80; // splat type:alabel
+D_8003AA8C = 0x8003AA8C; // splat type:alabel
+D_8003AA98 = 0x8003AA98; // splat type:alabel
+D_8003AAA4 = 0x8003AAA4; // splat type:alabel
+D_8003AAB0 = 0x8003AAB0; // splat type:alabel
+D_8003AABC = 0x8003AABC; // splat type:alabel
+D_8003AAC8 = 0x8003AAC8; // splat type:alabel
+D_8003AAD4 = 0x8003AAD4; // splat type:alabel
+D_8003AAEC = 0x8003AAEC; // splat type:alabel
+D_8003AB64 = 0x8003AB64; // splat type:alabel
+D_8003ABE8 = 0x8003ABE8; // splat type:alabel
+D_8003AC98 = 0x8003AC98; // splat type:alabel
+D_8003ACB4 = 0x8003ACB4; // splat type:alabel
+D_8003ACE4 = 0x8003ACE4; // splat type:alabel
+D_8003AD08 = 0x8003AD08; // splat type:alabel
+D_8003AD14 = 0x8003AD14; // splat type:alabel
+D_8003AD3C = 0x8003AD3C; // splat type:alabel
+D_8003AD68 = 0x8003AD68; // splat type:alabel
+D_8003AD74 = 0x8003AD74; // splat type:alabel
+D_8003AD80 = 0x8003AD80; // splat type:alabel
+D_8003AD8C = 0x8003AD8C; // splat type:alabel
+D_8003AD98 = 0x8003AD98; // splat type:alabel
+D_8003ADA4 = 0x8003ADA4; // splat type:alabel
+D_8003ADD8 = 0x8003ADD8; // splat type:alabel
+D_8003AE24 = 0x8003AE24; // splat type:alabel
+D_8003AE30 = 0x8003AE30; // splat type:alabel
+D_8003AE3C = 0x8003AE3C; // splat type:alabel
+D_8003AE48 = 0x8003AE48; // splat type:alabel
 // the static models' drawers, which the table at 0x8005B708 holds, and a routine for their triangles, which
 // func_8003E128 keeps in the scratchpad
 func_8003DED8 = 0x8003DED8; // type:func size:0x240
@@ -739,7 +775,7 @@ func_80044830 = 0x80044830; // type:func size:0x150
 
 // called by libsn's startup (snmain) and calling __main first, as GCC's main does; it sets g_UseCd, then runs
 // the init, the game loop and the shutdown and returns 0
-main = 0x800117BC; // type:func
+main = 0x800117BC; // type:func size:0x44
 
 // calls InitPAD on its two receive buffers, then StartPAD and ChangeClearPAD
 Input_Init = 0x80015828; // type:func
@@ -751,7 +787,7 @@ Gfx_Init = 0x800160B0; // type:func
 Gfx_ClearVram = 0x8001601C; // type:func
 
 // waits DrawSync and VSync, swaps the buffer pointers, puts their display and draw environments and starts DrawOTag on the drawn buffer's ordering table
-Gfx_EndFrame = 0x8001645C; // type:func
+Gfx_EndFrame = 0x8001645C; // type:func size:0x604
 
 // writes a GPU fill primitive (length 3, command 0x02) at the given rectangle and colour and links it with AddPrim
 Gfx_AddFillRect = 0x80016A60; // type:func
@@ -811,7 +847,7 @@ Snd_ControlSequence = 0x800344B0; // type:func
 Snd_SetReverb = 0x800325DC; // type:func
 
 // opens and enables the memory card events (SwCARD 0xF4000001, HwCARD 0xF0000011) and calls InitCARD, StartCARD and _bu_init
-Save_InitCard = 0x80036164; // type:func
+Save_InitCard = 0x80036164; // type:func size:0x1A0
 
 // calls StopCARD; the shutdown at 0x800157A0 calls it
 Save_StopCard = 0x80036304; // type:func
@@ -916,13 +952,13 @@ g_LevelFiles = 0x80069034;
 g_NsfStartSector = 0x800675A8;
 
 // calls ResetCallback, SetVideoMode, InitGeom, CdInit when g_UseCd is set, Gfx_Init, Input_Init and Save_InitCard, and opens root counter 2's event with OpenEvent and SetRCnt; main calls it first
-Sys_Init = 0x80015614; // type:func
+Sys_Init = 0x80015614; // type:func size:0x18C
 
 // calls CdControl(CdlStop) and StopCallback when g_UseCd is set, Save_StopCard, StopPAD, ResetGraph(3), StopRCnt and DisableEvent on root counter 2's event; main calls it last
 Sys_Shutdown = 0x800157A0; // type:func
 
 // main calls it between Sys_Init and Sys_Shutdown; it opens and closes levels with Nsf_OpenLevel and Nsf_CloseLevel and calls Gfx_EndFrame on each pass
-Sys_MainLoop = 0x80011800; // type:func
+Sys_MainLoop = 0x80011800; // type:func size:0x624
 
 // the callback Sys_Init passes OpenEvent for root counter 2's interrupt; it increments g_TimerTicks and returns
 Sys_TimerHandler = 0x8003BE88; // type:func
@@ -1788,10 +1824,10 @@ LibcdInitLastCommand = 0x8005C7EC;
 LibcdInitPendingCommand = 0x8005C7ED;
 LibcdInitSyncStatus = 0x8005CAAC;
 VsyncQueryCounter = 0x8005DC98;
-GpuWatchdogGp0Pointer = 0x8005DDF0;
-GpuWatchdogStatusPointer = 0x8005DDF4;
-GpuWatchdogGp1Pointer = 0x8005DDFC;
-GpuWatchdogDmaControlPointer = 0x8005DE0C;
+g_GpuStatReg = 0x8005DDF0;
+g_GpuDma2MadrReg = 0x8005DDF4;
+g_GpuDma2ChcrReg = 0x8005DDFC;
+g_GpuDpcrReg = 0x8005DE0C;
 GpuWatchdogLastCallback = 0x8005DE10;
 GpuWatchdogLastPayload = 0x8005DE14;
 GpuWatchdogLastArgument = 0x8005DE18;
@@ -1807,3 +1843,60 @@ Sys_BeforeDrawObjects = 0x80011E88; // type:func
 
 // the picture's vertical shake in 24.8: Gfx_UpdateView adds its whole part to SetGeomOffset's y, then, unpaused, steps it toward 0 with alternating sign (s > 0 to 1 - s, s < 0 to -1 - s)
 g_ScreenShake = 0x8006CB78;
+
+// empty (jr ra): Sys_MainLoop calls it after Gfx_EndFrame, the last call of each pass
+Sys_AfterFrame = 0x80011E90; // type:func
+
+// the running level: Nsf_OpenLevel stores its level argument here, and the C compares it with single levels (0x28 for the PAL picture, 2 for the warp room)
+g_LevelId = 0x8005F3EC;
+
+// the spawn point the level starts the player at: func_8001F9C4 clamps it to the spawn count, func_80019098 reads its row of g_LevelHeader (docs/notes/spawn-index.md)
+g_SpawnIndex = 0x8006CD7C;
+
+// the streaks' scroll: func_80020A24 takes it from 0x80062A74 each unpaused tick, where property 0x1B5's velocity steps it (docs/notes/frame-loop.md)
+g_StreakScroll = 0x80062A6C;
+
+// nonzero lets Cam_PreparedCut put the camera on its prepared path in that tick (docs/notes/camera-cuts.md)
+g_CameraCutGo = 0x8005B99B;
+
+// 0x200 bytes a save slot holds at 0x60: Sys_ResetGameInfo clears them, func_8002F228 and func_8002F34C read a nibble per level entity
+g_LevelProgress = 0x80069718;
+
+// the strips the light walk draws its 45 grid points in: grid indices, a set top bit starts a strip, -1 ends the list
+g_LightStrips = 0x8005C6D0;
+
+// 32 shift counts by depth, which Gfx_DrawWorlds copies to the scratchpad at 0xD0
+g_WorldDepthShifts = 0x8005C724;
+
+// stores the object's two vertex frames for its animation and frame index in the block at 0x8 (docs/notes/frame-loop.md, Animation)
+Obj_FetchPose = 0x8001A4A4; // type:func
+
+// opens a morph packet's vertex and colour streams under its model's control stream; five draw steps call it after their prepare call (docs/notes/frame-loop.md, Animation)
+Gfx_MorphOpenStreams = 0x80043658; // type:func
+
+// Cam_Update's mode 7: with g_CameraCutGo set, the camera goes to the prepared path in one tick (docs/notes/camera-cuts.md)
+Cam_PreparedCut = 0x80022E74; // type:func
+
+// Cam_Update's mode 9: walks to the zone the player is in and places the camera there (docs/notes/camera-cuts.md)
+Cam_ZoneWalk = 0x80022F58; // type:func
+
+// world renderer (docs/notes/world-renderer.md): the setup of the default mode
+Gfx_WorldDefaultSetup = 0x8003DD0C; // type:func
+
+// world renderer (docs/notes/world-renderer.md): one corner lit from the two lamps
+Gfx_WorldLampCorner = 0x80042D10; // type:func
+
+// world renderer (docs/notes/world-renderer.md): the first corner's test against both lamps and the corners' colours
+Gfx_WorldGlowLight = 0x80044BB4; // type:func
+
+// world renderer (docs/notes/world-renderer.md): one vertex moved by the sine of its position and the clock
+Gfx_WorldSway = 0x800429D0; // type:func
+
+// world renderer (docs/notes/world-renderer.md): a lit triangle linked at its own depth less 5 slots, skipped when a corner is unlit
+Gfx_WorldLightLinkOwn = 0x80045C5C; // type:func
+
+// world renderer (docs/notes/world-renderer.md): a lit triangle linked at the polygon's slot
+Gfx_WorldLightLink = 0x80045CAC; // type:func
+
+// world renderer (docs/notes/world-renderer.md): a triangle near the light divided into 45 points, lit and drawn as strips
+Gfx_WorldLightWalk = 0x800461E0; // type:func

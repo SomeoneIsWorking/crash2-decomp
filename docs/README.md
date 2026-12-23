@@ -8,5 +8,5 @@ it as a submodule and reads guest addresses from its symbol map (`config/symbol_
 |---|---|
 | `re-frontier.md` | the port's ordered RE evidence chain for this title (`re_frontier.py`) |
 | `prior-art.md` | other work on this build, licences and what may be taken |
-| `our-names.md` | the port's names where they differ from or add to this tree's symbol map, and the code sites it uses |
+| `our-names.md` | the names given to the map for the port, and what each rests on |
 | `notes/` | behaviour notes on guest routines |

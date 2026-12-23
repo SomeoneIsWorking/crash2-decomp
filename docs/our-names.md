@@ -1,98 +1,39 @@
 # Our names (`SCUS_941.54`)
 
-Names the psx-crash port uses for this executable where they differ from or go beyond this tree's own. The symbol map
-(`config/symbol_addrs.txt`) keeps the tree's names; ours enter it only where the tree has none. "Port source" is the
-psx-crash file and key that holds the address (`titles/<title>/executable.json` paths, or `entry/facts.cpp` initializers);
-the port adopts the map's name when its constants are generated (psx-crash `docs/plans/0001-addresses-from-the-decomp-symbol-map.md`).
+The symbol map (`config/symbol_addrs.txt`) and the C use one set of names: upstream's, with the additions below. The
+psx-crash port reads its guest addresses from the map at build time (`config/images.toml`), so a name corrected here
+reaches the port with its next build.
 
-## Names that differ
+`tools/rename.py` names a placeholder (`func_`, `D_`) in the map and the C together and keeps the name only when the
+retail SHA-1 holds. The evidence stands beside each such name in the map; the world renderer's routines (`Gfx_World*`)
+are in `docs/notes/world-renderer.md`.
 
-| address | this tree | psx-crash | port source |
-|---|---|---|---|
-| `0x800117BC` | `main` | `NativeBootCMain` | `runtime.native_boot.c_main` |
-| `0x80011800` | `Sys_MainLoop` | `NativeFrameCoreLoop` | `runtime.native_frame.core_loop` |
-| `0x80011E90` | `func_80011E90` | `NativeFrameTransition` | `runtime.native_frame.transition` |
-| `0x80014C68` | `Nsf_OpenLevel` | `SceneLoadEntry` | `runtime.native_frame.scene.load_entry` |
-| `0x80015614` | `Sys_Init` | `NativeBootInit` | `runtime.native_boot.init` |
-| `0x8001645C` | `Gfx_EndFrame` | `NativeFrameGpuUpdate` | `runtime.native_frame.gpu_update` |
-| `0x80036164` | `Save_InitCard` | `NativeBootCallbackInitialize` | `runtime.native_boot.callback_initialize` |
-| `0x8003BE88` | `Sys_TimerHandler` | `RootCounterIncrement` | `runtime.native_frame.root_counter_increment` |
-| `0x80046B50` | `CdControl` | `NativeBootCdControl` | `runtime.native_boot.cd_control` |
-| `0x80046C88` | `CdControlF` | `NativeBootCdControlF` | `runtime.native_boot.cd_control_f` |
-| `0x800476A8` | `CD_sync` | `NativeBootCdSync` | `runtime.native_boot.cd_sync` |
-| `0x800482BC` | `CD_init` | `NativeBootCdInitialize` | `runtime.native_boot.cd_initialize` |
-| `0x80048F74` | `CdRead` | `NativeBootCdRead` | `runtime.native_boot.cd_read` |
-| `0x80049078` | `CdReadSync` | `NativeBootCdReadSync` | `runtime.native_boot.cd_read_sync` |
-| `0x80049244` | `printf` | `GpuWatchdogLog` | `entry/facts.cpp kGpuWatchdog.log` |
-| `0x80049B2C` | `__SN_ENTRY_POINT` | `Crt0Entry` | `entry/facts.cpp kCrt0.entry` |
-| `0x80049BD4` | `__main` | `GameMainEntry` | `runtime.game_main_entry` |
-| `0x80049CAC` | `_bu_init` | `CallbackBootChangeClearPad` | `entry/facts.cpp kCallbackBoot.changeClearPad` |
-| `0x80049CCC` | `OpenEvent` | `CallbackBootOpenEvent` | `entry/facts.cpp kCallbackBoot.openEvent` |
-| `0x80049CFC` | `EnableEvent` | `CallbackBootCloseEvent` | `entry/facts.cpp kCallbackBoot.closeEvent` |
-| `0x80049D1C` | `EnterCriticalSection` | `FirstSyscallEntry` | `runtime.first_syscall_entry` |
-| `0x80049D2C` | `ExitCriticalSection` | `CallbackBootExitCritical` | `entry/facts.cpp kCallbackBoot.exitCritical` |
-| `0x80049DCC` | `SetRCnt` | `SetRootCounter` | `runtime.native_frame.set_root_counter` |
-| `0x80049EA0` | `StartRCnt` | `StartRootCounter` | `runtime.native_frame.start_root_counter` |
-| `0x80049ED4` | `StopRCnt` | `StopRootCounter` | `runtime.native_frame.stop_root_counter` |
-| `0x8004A484` | `VSync` | `Vsync` | `runtime.vsync` |
-| `0x8004A7F4` | `SetIntrMask` | `GpuWatchdogCritical` | `entry/facts.cpp kGpuWatchdog.critical` |
-| `0x8004E970` | `set_alarm` | `NativeBootGpuWatchdogStart` | `runtime.native_boot.gpu_watchdog_start` |
-| `0x8004E9A4` | `get_alarm` | `NativeBootGpuWatchdogCheck` | `runtime.native_boot.gpu_watchdog_check` |
-| `0x8005B030` | `InitCARD` | `CallbackBootInitializePad` | `entry/facts.cpp kCallbackBoot.initializePad` |
-| `0x8005B088` | `StartCARD` | `CallbackBootStartPad` | `entry/facts.cpp kCallbackBoot.startPad` |
-| `0x8005F1A4` | `g_UseCd` | `NativeBootUseCdAddress` | `runtime.native_boot.use_cd_address` |
-| `0x8005F1D0` | `g_Quit` | `NativeFrameDone` | `runtime.native_frame.done.address` |
-| `0x8005F3EC` | `D_8005F3EC` | `SceneIdAddress` | `runtime.native_frame.scene.id_address` |
-| `0x8005F3F0` | `g_LevelRequest` | `SceneRequestAddress` | `runtime.native_frame.scene.request_address` |
-| `0x80069034` | `g_LevelFiles` | `FrameSceneTable` | `entry/facts.cpp kFrame.sceneTable` |
-| `0x80069920` | `g_Pads` | `PadBuffersSlot0Buffer` | `entry/facts.cpp kPadBuffers.slot0Buffer` |
+## Names given on 2026-12-23
 
-`func_`/`D_` names in the first column are placeholders this tree's C already refers to; naming them in the map would
-break its build, so ours waits here until the tree renames them.
-
-## Names added to the map
-
-| address | added as | kind | port source |
-|---|---|---|---|
-| `0x80011040` | `GpuWatchdogDiagnosticFormat` | data | `entry/facts.cpp kGpuWatchdog.diagnosticFormat` |
-| `0x80011074` | `GpuWatchdogCallbackFormat` | data | `entry/facts.cpp kGpuWatchdog.callbackFormat` |
-| `0x8005C7CC` | `LibcdInitLastSyncCallback` | data | `entry/facts.cpp kLibcdInit.lastSyncCallback` |
-| `0x8005C7D0` | `LibcdInitLastReadyCallback` | data | `entry/facts.cpp kLibcdInit.lastReadyCallback` |
-| `0x8005C7DC` | `LibcdInitLastStatus` | data | `entry/facts.cpp kLibcdInit.lastStatus` |
-| `0x8005C7E0` | `LibcdInitLastResult` | data | `entry/facts.cpp kLibcdInit.lastResult` |
-| `0x8005C7EC` | `LibcdInitLastCommand` | data | `entry/facts.cpp kLibcdInit.lastCommand` |
-| `0x8005C7ED` | `LibcdInitPendingCommand` | data | `entry/facts.cpp kLibcdInit.pendingCommand` |
-| `0x8005CAAC` | `LibcdInitSyncStatus` | data | `entry/facts.cpp kLibcdInit.syncStatus` |
-| `0x8005DC98` | `VsyncQueryCounter` | data | `runtime.vsync.query_counter` |
-| `0x8005DDF0` | `GpuWatchdogGp0Pointer` | data | `entry/facts.cpp kGpuWatchdog.gp0Pointer` |
-| `0x8005DDF4` | `GpuWatchdogStatusPointer` | data | `entry/facts.cpp kGpuWatchdog.statusPointer` |
-| `0x8005DDFC` | `GpuWatchdogGp1Pointer` | data | `entry/facts.cpp kGpuWatchdog.gp1Pointer` |
-| `0x8005DE0C` | `GpuWatchdogDmaControlPointer` | data | `entry/facts.cpp kGpuWatchdog.dmaControlPointer` |
-| `0x8005DE10` | `GpuWatchdogLastCallback` | data | `entry/facts.cpp kGpuWatchdog.lastCallback` |
-| `0x8005DE14` | `GpuWatchdogLastPayload` | data | `entry/facts.cpp kGpuWatchdog.lastPayload` |
-| `0x8005DE18` | `GpuWatchdogLastArgument` | data | `entry/facts.cpp kGpuWatchdog.lastArgument` |
-| `0x8005DE20` | `GpuWatchdogQueueWrite` | data | `entry/facts.cpp kGpuWatchdog.queueWrite` |
-| `0x8005DE24` | `GpuWatchdogQueueRead` | data | `entry/facts.cpp kGpuWatchdog.queueRead` |
-| `0x8005DE30` | `GpuWatchdogCriticalToken` | data | `entry/facts.cpp kGpuWatchdog.criticalToken` |
-| `0x8005DE34` | `GpuWatchdogDeadline` | data | `entry/facts.cpp kGpuWatchdog.deadline` |
-| `0x8005DE38` | `GpuWatchdogPollCount` | data | `entry/facts.cpp kGpuWatchdog.pollCount` |
-| `0x8006996C` | `PadBuffersSlot1Buffer` | data | `entry/facts.cpp kPadBuffers.slot1Buffer` |
-| `0x80011E88` | `Sys_BeforeDrawObjects` | func | `frame/draw_replay.cpp kSampleStub` |
-
-## Code sites
-
-Addresses inside a function the port stops at, returns to or patches; not symbols.
-
-| address | where | port source |
+| address | name | basis |
 |---|---|---|
-| `0x80011848` | `NativeFrameCoreLoop + 0x48` | `runtime.native_frame.iteration.entry` |
-| `0x80011B68` | `NativeFrameCoreLoop + 0x368` | `frame/draw_section.cpp kViewCall` |
-| `0x80011D80` | `NativeFrameCoreLoop + 0x580` | `frame/draw_section.cpp kObjectsCall` |
-| `0x80011D94` | `NativeFrameCoreLoop + 0x594` | `frame/draw_section.cpp kDrawObjects` |
-| `0x80011DB4` | `NativeFrameCoreLoop + 0x5B4` | `frame/draw_section.cpp kEndFrameCall` |
-| `0x80016790` | `NativeFrameGpuUpdate + 0x334` | `frame/draw_section.cpp kSoundUpdate` |
-| `0x80011DC4` | `NativeFrameCoreLoop + 0x5C4` | `runtime.native_frame.done.load_entry` |
-| `0x80016838` | `NativeFrameGpuUpdate + 0x3DC` | `runtime.native_frame.first_vsync` |
-| `0x80016840` | `NativeFrameGpuUpdate + 0x3E4` | `runtime.native_frame.after_first_vsync` |
-| `0x80016868` | `NativeFrameGpuUpdate + 0x40C` | `runtime.native_frame.second_vsync` |
-| `0x80016870` | `NativeFrameGpuUpdate + 0x414` | `runtime.native_frame.after_vsync` |
+| `0x80011E90` | `Sys_AfterFrame` | empty (jr ra): Sys_MainLoop calls it after Gfx_EndFrame, the last call of each pass |
+| `0x8005F3EC` | `g_LevelId` | the running level: Nsf_OpenLevel stores its level argument here, and the C compares it with single levels (0x28 for the PAL picture, 2 for the warp room) |
+| `0x8006CD7C` | `g_SpawnIndex` | the spawn point the level starts the player at: func_8001F9C4 clamps it to the spawn count, func_80019098 reads its row of g_LevelHeader (docs/notes/spawn-index.md) |
+| `0x80062A6C` | `g_StreakScroll` | the streaks' scroll: func_80020A24 takes it from 0x80062A74 each unpaused tick, where property 0x1B5's velocity steps it (docs/notes/frame-loop.md) |
+| `0x8005B99B` | `g_CameraCutGo` | nonzero lets Cam_PreparedCut put the camera on its prepared path in that tick (docs/notes/camera-cuts.md) |
+| `0x80069718` | `g_LevelProgress` | 0x200 bytes a save slot holds at 0x60: Sys_ResetGameInfo clears them, func_8002F228 and func_8002F34C read a nibble per level entity |
+| `0x8005C6D0` | `g_LightStrips` | the strips the light walk draws its 45 grid points in: grid indices, a set top bit starts a strip, -1 ends the list |
+| `0x8005C724` | `g_WorldDepthShifts` | 32 shift counts by depth, which Gfx_DrawWorlds copies to the scratchpad at 0xD0 |
+| `0x8001A4A4` | `Obj_FetchPose` | stores the object's two vertex frames for its animation and frame index in the block at 0x8 (docs/notes/frame-loop.md, Animation) |
+| `0x80043658` | `Gfx_MorphOpenStreams` | opens a morph packet's vertex and colour streams under its model's control stream; five draw steps call it after their prepare call (docs/notes/frame-loop.md, Animation) |
+| `0x80022E74` | `Cam_PreparedCut` | Cam_Update's mode 7: with g_CameraCutGo set, the camera goes to the prepared path in one tick (docs/notes/camera-cuts.md) |
+| `0x80022F58` | `Cam_ZoneWalk` | Cam_Update's mode 9: walks to the zone the player is in and places the camera there (docs/notes/camera-cuts.md) |
+
+## Names added for the port
+
+Library and front-end words no C here refers to yet.
+
+| names | basis |
+|---|---|
+| `LibcdInit*` | the words `CD_init` clears: callbacks, status, result, last and pending command, sync status |
+| `g_GpuStatReg`, `g_GpuDma2MadrReg`, `g_GpuDma2ChcrReg`, `g_GpuDpcrReg` | the hardware register each word points to (0x1F801814, 0x1F8010A0, 0x1F8010A8, 0x1F8010F0) |
+| `GpuWatchdog*` | the words and texts `set_alarm` and `get_alarm` use: deadline, poll count, queue ends, last callback |
+| `VsyncQueryCounter` | the count `VSync(-1)` returns |
+| `PadBuffersSlot1Buffer` | the second pad's BIOS buffer, beside `g_Pads` |
+| `Sys_BeforeDrawObjects` | empty; `Sys_MainLoop` calls it before `Gfx_DrawObjects` |

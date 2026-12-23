@@ -200,7 +200,7 @@ typedef struct {
 /* What GoolObject.unk_8 points to, as this function reads it */
 #define INNER(obj) ((Unk8001A4A4Inner *)(obj)->unk_8)
 
-void func_8001A4A4(GoolObject *arg0, s32 *arg1) {
+void Obj_FetchPose(GoolObject *arg0, s32 *arg1) {
     s32 sp[6];
     s32 *s;
     s32 neg;
@@ -251,7 +251,7 @@ void func_8001A4A4(GoolObject *arg0, s32 *arg1) {
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/game/8001A014", func_8001A4A4);
+INCLUDE_ASM("asm/nonmatchings/game/8001A014", Obj_FetchPose);
 #endif
 
 #ifdef NON_MATCHING

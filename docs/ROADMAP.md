@@ -82,7 +82,7 @@ and they wait for more of their files in C.
 every unconditional branch is one. That part of the game is assembly source, `func_8003D2EC` included (docs/TARGET.md,
 "What the code holds"); it starts after `func_80039C08`, the last function using `j`. The build now assembles it as one
 splat `asm` subsegment (`asm/game/80039D2C.s`): `tools/match.py next` no longer offers its functions, and
-`tools/progress.py` measures the compiled code, 166,780 bytes (`func_8003DD0C`, an empty function in it, went back to
+`tools/progress.py` measures the compiled code, 166,780 bytes (`Gfx_WorldDefaultSetup`, an empty function in it, went back to
 assembly).
 
 A third batch of 20 (the smallest left, 0x20 to 0x5C bytes), Sonnet first and Opus on what it left: all 20 matched (18
@@ -168,7 +168,7 @@ register allocation, or in tails GCC merges and the original keeps apart.
 
 A twelfth batch of 20 (0x244 to 0x31C bytes), Opus on Sonnet's near misses: 2 matched (`func_80026CA0`, `func_800237F8`,
 both landed by hand once a variable had its file's type), at $8.87 for Sonnet and $4.85 for Opus. Of the 18 left, 3 are
-a scheduling swap away (`func_800267C4` at 1 word, `func_8001A4A4` and `func_80026A08` at 2; permuter runs found nothing
+a scheduling swap away (`func_800267C4` at 1 word, `Obj_FetchPose` and `func_80026A08` at 2; permuter runs found nothing
 better), and 13 still differ in shape by 11 to 63 instructions: Sonnet gave up on most of them within two to six minutes,
 before an Opus retry, which only near misses get. The rate at this size, 1 in 10, is below the smaller functions'.
 
@@ -476,7 +476,7 @@ end; the new-game schedule still agrees at all 3,451. Retail agrees with itself 
 
 A third schedule, `--schedule turtle-woods`, runs on into Turtle Woods blindly through deaths and respawns, 6,000 game
 frames, retail reaching the last by vsync 14,068. The equivalent build differs there from game frame 3,524, and the C is
-not the cause: a handwritten renderer, `func_80042818`, reads its depth's texture shift past a 32-byte table into the
+not the cause: a handwritten renderer, `Gfx_WorldDefaultDrawQuad`, reads its depth's texture shift past a 32-byte table into the
 scratchpad's copy of the GOOL opcode table, the bytes of the handwritten code's addresses, which the equivalent build
 places 0x14 bytes earlier (docs/TARGET.md, "Code addresses read as data"). With retail's word put back around that one
 read, the shifted build displays retail's image at all 6,001 game frames. So the equivalent build agrees with retail on
@@ -532,7 +532,7 @@ any header uses sizes left in `$s4`-`$t9` by its caller, 1 trial in 2,000, so it
 `Zone_QueryOctree`); `Gfx_DrawObjects` and `func_80041D14` (a driver calling renderers with `$v1`, `$fp` and `$gp` set,
 and a callback stored for one); `func_8003EAD4` (a second entry, `D_8003EBC4`, in its middle, which `func_8003FD14` and
 the renderers' table at 0x8005B6EC reach). The GOOL interpreter (`Gool_Interpret` and 10 routines, 0x1128 bytes) holds
-its opcode handlers as labels the data's opcode table points to, the table `func_80042818` also reads as bytes.
+its opcode handlers as labels the data's opcode table points to, the table `Gfx_WorldDefaultDrawQuad` also reads as bytes.
 
 The turtle-woods schedule then differed from game frame 3,666 in the equivalent build without handwritten C, and from
 4,429 with it, whether or not the handwritten code kept its retail addresses. Bisected by file with the handwritten
@@ -1041,7 +1041,7 @@ Each file of `src/game/` was compiled for x86 with the host's GCC 14.2:
   place.
 - **Addresses as values.**
   - Two tests take a value for a pointer only in KSEG0's first 8 MB (`& 0xFF800003` equal to 0x80000000): an
-    animation's entry in `func_8001A4A4`, and a GOOL reference in `Gool_OpMisc`.
+    animation's entry in `Obj_FetchPose`, and a GOOL reference in `Gool_OpMisc`.
   - The GPU's ordering table links keep an address's low 24 bits (`OT_LINK_MASK` and `PRIM_ADDRESS_MASK` in
     `80039D2C.c` and `800158E0.c`), as the GPU's DMA reads them.
   - `func_80014C48` computes the top of RAM from 0x80000000.
@@ -1128,7 +1128,7 @@ Each file of `src/game/` was compiled for x86 with the host's GCC 14.2:
   for 60 frames a second, the game's logic at 30.
 
 Both executables stay byte for byte the same with them, and equiv.py agrees on 300 trials of each function they touched
-that it tests (`Gool_ResolveRef`, `Gool_OpMisc`, `func_8001A4A4`, `Gfx_ResetOt`, `Gfx_DrawStreaks`). With a host's
+that it tests (`Gool_ResolveRef`, `Gool_OpMisc`, `Obj_FetchPose`, `Gfx_ResetOt`, `Gfx_DrawStreaks`). With a host's
 definitions of all of them, the 33 files of `src/game/` compile into 32-bit x86 objects with no error (GCC 14.2,
 `-m32 -std=gnu89 -O1 -DNON_MATCHING -DGTE_MODEL`). Their link then needs the split's data (470 symbols, the handwritten
 code's `g_TimerTicks` among them), the PsyQ functions they call, and the host's own definitions.

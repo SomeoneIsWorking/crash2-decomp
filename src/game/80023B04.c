@@ -1256,7 +1256,7 @@ void Cam_ProcessMessages(void) {
 #define ENTRY_STRIDE_WORDS 3
 
 extern char D_80010400[];
-extern s8 D_8005B99B;
+extern s8 g_CameraCutGo;
 extern s32 D_8005B9E8[];
 extern s32 D_8005B9F0[];
 extern s32 D_8005BA00;
@@ -1287,7 +1287,7 @@ void Cam_ProcessMessage(CamMessage *arg0) {
         D_8005B9E4 &= ~(cmd[1] >> ARG_SHIFT);
         break;
     case CMD_SET_FLAG_B99B:
-        D_8005B99B = 1;
+        g_CameraCutGo = 1;
         break;
     case CMD_SET_PAIR:
         p = D_8005B9E8 + cmd[1] * ENTRY_STRIDE_WORDS;

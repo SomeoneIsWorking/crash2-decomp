@@ -336,7 +336,7 @@ extern s32 D_8006CBA0;
 extern s32 D_8006CBB4;
 extern s32 D_8006CCB8;
 extern char g_PlaybackState[];
-extern s32 D_8006CD7C;
+extern s32 g_SpawnIndex;
 
 void SetRotMatrix(void *);
 /* Gfx_DrawWorlds stays undeclared: 800158E0.c declares it void, but its v0 is stored below (implicit int). */
@@ -396,7 +396,7 @@ void Sys_MainLoop(s32 arg0) {
                     ((D_8006CBB4 == LEVEL_A) || (D_8006CBB4 == LEVEL_B) || (D_8006CBB4 == LEVEL_C))) {
                     printf(D_8005F190);
                     g_LevelRequest = STATE_DEAD;
-                    D_8006CD7C = 0;
+                    g_SpawnIndex = 0;
                 } else {
                     /* no death transition */
                 }
@@ -489,10 +489,10 @@ void Sys_MainLoop(s32 arg0) {
             /* skipped */
         }
         Obj_UpdateAll((void *)(g_Paused == 0));
-        func_80011E88();
+        Sys_BeforeDrawObjects();
         Gfx_DrawObjects(g_BuildBuffer->object_queue, g_BuildBuffer, g_Scene);
         Gfx_EndFrame();
-        func_80011E90();
+        Sys_AfterFrame();
     } while (g_Quit == 0);
     g_FrameFlags = 0;
     Gfx_EndFrame();

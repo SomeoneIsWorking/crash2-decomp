@@ -10,12 +10,12 @@ extern void func_800225C0(s32 *, s32);
 extern void func_8002271C(s32 *, s32);
 extern void func_80022878(s32 *);
 extern void func_80022A5C(s32 *);
-extern void func_80022E74(s32 *);
-extern void func_80022F58(s32 *);
+extern void Cam_PreparedCut(s32 *);
+extern void Cam_ZoneWalk(s32 *);
 extern void func_800237F8(void);
 extern void func_80025D18(s32 *, s32 *);
 extern s8 g_CameraMode;
-extern s8 D_8005B99B;
+extern s8 g_CameraCutGo;
 extern s32 g_Player;
 extern char *g_CurrentZone;
 extern s32 g_CameraPath;
@@ -44,7 +44,7 @@ s32 Cam_Update(void) {
     if (!(*p & 2)) {
         return 0;
     }
-    D_8005B99B = 0;
+    g_CameraCutGo = 0;
     s1 = 0;
     if (*p & 0x20000) {
         s0 = p + 0x77;
@@ -61,11 +61,11 @@ s32 Cam_Update(void) {
             func_80022A5C(s0);
             break;
         case 7:
-            func_80022E74(s0);
+            Cam_PreparedCut(s0);
             s1 = 1;
             break;
         case 9:
-            func_80022F58(s0);
+            Cam_ZoneWalk(s0);
             s1 = 1;
             break;
         default:
@@ -649,7 +649,7 @@ INCLUDE_ASM("asm/nonmatchings/game/80026CA0", Gfx_FreeVideo);
 #define MODE_A 2
 #define MODE_B 0x3C
 
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 extern s32 D_8006933C;
 extern s32 D_80069340;
 extern s32 D_80069344;
@@ -672,7 +672,7 @@ s32 Gfx_OpenVideo(void) {
     D_8006933C = 0;
     g[1] = 0;
     D_80069358 = 0;
-    if (D_8005F3EC == MODE_A || D_8005F3EC == MODE_B) {
+    if (g_LevelId == MODE_A || g_LevelId == MODE_B) {
         g[0] = POOL_SLOTS;
         p = (s32 *)Heap_Alloc(SLOT_TABLE_BYTES);
         g[1] = (s32)p;

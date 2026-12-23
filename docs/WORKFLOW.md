@@ -180,8 +180,8 @@ equivalent C may state the function's contract with its callers, lines of nothin
     EQUIV_SCRATCH(func_8003DA00, SAVE_AREA, SAVE_AREA_BYTES) /* what it leaves there doesn't count */
     EQUIV_RUNS(Zone_PlotWallEntry, Zone_PlotWall)             /* the retail code branches into it as its own */
     EQUIV_CALLBACK(Zone_FindFloorY, 7, 2, t8, t9)          /* argument 7 a function of 2 arguments, writing neither */
-    EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_8003DD0C, ...) /* the 5 words at $a2 + 0x10 one such row (a line each) */
-    EQUIV_KEEPS(Gfx_DrawWorlds, func_8003DD0C, v1)        /* a call to func_8003DD0C leaves $v1 */
+    EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldDefaultSetup, ...) /* the 5 words at $a2 + 0x10 one such row (a line each) */
+    EQUIV_KEEPS(Gfx_DrawWorlds, Gfx_WorldDefaultSetup, v1)        /* a call to Gfx_WorldDefaultSetup leaves $v1 */
     EQUIV_TABLE(Gool_Interpret, GOOL_TABLE_ADDRESS, g_GoolOpcodeHandlers) /* the word there points to the table */
 
 equiv.py then keeps its trials to it (a value outside the range moved into it by its remainder, a NULL drawn for that

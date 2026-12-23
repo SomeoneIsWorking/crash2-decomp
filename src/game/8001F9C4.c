@@ -30,7 +30,7 @@ extern s32 D_8005B914[];
 extern s32 g_DemoEid;
 extern s32 D_8005F3B0;
 extern s32 D_8005F3B4;
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 extern s32 g_CurrentZone;
 extern s32 g_CameraPath;
 extern s32 g_CameraProgress;
@@ -54,7 +54,7 @@ extern s32 D_8006CBDC;
 extern s32 D_8006CCD4;
 extern s32 D_8006CCD8;
 extern s32 g_PlaybackState;
-extern s32 D_8006CD7C;
+extern s32 g_SpawnIndex;
 
 #define FIELD(base, off) (*(s32 *)((base) + (off)))
 
@@ -77,9 +77,9 @@ s32 func_8001F9C4(void) {
     g_FrameFlags = GPU_CMD_TERMINATOR;
     D_8005F3B0 = 0;
     D_8005F3B4 = 0;
-    slot = D_8006CD7C;
+    slot = g_SpawnIndex;
     extra = 0;
-    if (FIELD(g_LevelHeader, 8) != D_8005F3EC) {
+    if (FIELD(g_LevelHeader, 8) != g_LevelId) {
         for (;;) {
         }
     }
@@ -158,10 +158,10 @@ s32 func_8001F9C4(void) {
             }
         }
     }
-    D_8006CD7C = slot;
+    g_SpawnIndex = slot;
     if (slot >= FIELD(g_LevelHeader, 0)) {
         slot = 0;
-        D_8006CD7C = 0;
+        g_SpawnIndex = 0;
     }
     memset(g_EntityFlags, 0, CLEAR_BYTES);
     func_8001F858(FIELD(g_LevelHeader, 8));

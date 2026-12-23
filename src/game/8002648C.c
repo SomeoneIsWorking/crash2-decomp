@@ -4,7 +4,7 @@
 
 #ifdef NON_MATCHING
 extern s8 g_CameraMode;
-extern s8 D_8005B99B;
+extern s8 g_CameraCutGo;
 extern s32 D_8005BA14;
 extern s32 D_8005BA18;
 extern s32 D_8005BA1C;
@@ -49,7 +49,7 @@ void func_8002648C(Arg *arg0, s32 arg1) {
         }
         break;
     case 5:
-        D_8005B99B = 1;
+        g_CameraCutGo = 1;
         break;
     case 0:
         if (g_CameraMode != 7) {

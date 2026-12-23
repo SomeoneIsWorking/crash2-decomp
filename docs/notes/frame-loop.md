@@ -14,7 +14,7 @@ Read from the retail executable's disassembly of `Sys_MainLoop` and `Gfx_EndFram
 | `+0x58C` 0x80011D8C | `Sys_BeforeDrawObjects`, an empty function |
 | `+0x594` 0x80011D94 | `Gfx_DrawObjects(*(g_BuildBuffer[0] + 0x2088), g_BuildBuffer[0], g_Scene)` |
 | `+0x5B4` 0x80011DB4 | `Gfx_EndFrame` |
-| `+0x5BC` 0x80011DBC | `func_80011E90`, the pass's transition |
+| `+0x5BC` 0x80011DBC | `Sys_AfterFrame`, the pass's transition |
 
 The stretches 0x80011B68..0x80011D80 and 0x80011D94..0x80011DB4 hold their values in temporaries and `gp` only; no
 saved register carries into or out of them.
@@ -89,11 +89,11 @@ queue order is the walk's, not the lists' order once the walk is done. `Obj_Upda
 ## Animation
 
 `anim_frame` (+0xEC) holds the frame index << 8. Each drawn object's frame is fetched by `func_8001A90C` for
-`func_8001A4A4`, which stores two vertex frames at +0x20 and +0x24 of the block `GoolObject.unk_8` points to (and
+`Obj_FetchPose`, which stores two vertex frames at +0x20 and +0x24 of the block `GoolObject.unk_8` points to (and
 the index at +0x2C). Its callers in the C so far are `func_8001D63C` and the GOOL interpreter (`80037698.c`); with
 `g_FrameFlags` 0x8 clear an object keeps the frames of its last update. Block +0x28 is the model entry
-`func_8001A4A4` opened for those frames; `func_8001AA80` passes its word +0x10 to the kind 1 scale step (table
-0x8005B650), and the logic paths run `func_8001A4A4` just before it. `Obj_Update` with logic off calls
+`Obj_FetchPose` opened for those frames; `func_8001AA80` passes its word +0x10 to the kind 1 scale step (table
+0x8005B650), and the logic paths run `Obj_FetchPose` just before it. `Obj_Update` with logic off calls
 `func_8001AA80` alone, so it reads the entry as the last update left it, even after a later object's
 `Nsf_OpenEntry` paged it out (scene 0x22: entry 0x801A4BD8 replaced within one walk). An animation whose header word at +8 has bit 0 set stores every other frame: an even index
 fetches stored frame index/2 twice, an odd one stored frames index/2 and index/2 + 1. `Gfx_QueueObject` (kind 1)
@@ -127,7 +127,7 @@ as one word, its low half halved as a signed halfword and the word shifted right
 thus the mean of the two frames' own positions, four times the byte plus the frame's box, so a weight of k quarters
 applies to the boxes as to the bytes: ((4 - k) box_a + k box_b) / 4.
 
-The streams are opened by `func_80043658` (five `jal` sites in the draw steps, after the step's prepare call and
+The streams are opened by `Gfx_MorphOpenStreams` (five `jal` sites in the draw steps, after the step's prepare call and
 before the first read). It copies the colour words +0x34 points at (the reader's $s6 table; their count is the first word
 of the list +0x30 points at, which it leaves in $s2) to scratch 0x140, loads $gp from +0x60, advances $s4 and $s5 by each frame's own data offset (frame +0x14), and zeroes $t3,
 $sp, $t4 and the first frame's running bytes (0x110). The second frame's bytes at 0x114 keep the previous draw's

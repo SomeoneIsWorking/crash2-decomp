@@ -32,7 +32,7 @@ extern s32 D_80062A58;
 extern s32 D_80062A5C;
 extern s32 D_80062A60;
 extern s32 D_80062A64;
-extern u16 D_80062A6C;
+extern u16 g_StreakScroll;
 extern u16 D_80062A6E;
 extern s32 D_80062A70;
 extern u16 D_80062A74[];
@@ -83,7 +83,7 @@ extern s32 D_8006CD94;
 extern s32 *D_8006CDAC;
 extern u32 D_8006CDB0;
 extern s32 D_8006CDC4;
-extern void func_8003DD0C(void);
+extern void Gfx_WorldDefaultSetup(void);
 
 /* Offsets from g_Scene (which holds &g_CameraX) to the other table pointers. */
 #define TABLE_A_OFFSET (-0x21F4)
@@ -148,7 +148,7 @@ void Gfx_SetupScene(void) {
     D_80062AE0 = 4;
     D_80062AE4 = 3;
     D_80062ADC = 3;
-    D_80062A28 = func_8003DD0C;
+    D_80062A28 = Gfx_WorldDefaultSetup;
     D_80062AA4 = (s16)(FIXED_UNPACK(FIELD_S32(g_Player, OBJ_X) - g_CameraX));
     D_80062AA6 = (s16)(FIXED_UNPACK(FIELD_S32(g_Player, OBJ_Y) - g_CameraY));
     D_80062AA8 = FIXED_UNPACK(FIELD_S32(g_Player, OBJ_Z) - g_CameraZ);
@@ -200,7 +200,7 @@ void Gfx_SetupScene(void) {
         p16 = (s16 *)Ent_GetProperty(D_800608DC, 0x1B5, g_CameraProgress, 0, 0, 3, &frame[2], 0, 0);
         if (p16 != 0) {
             if (g_Paused == 0) {
-                D_80062A6C = D_80062A74[0];
+                g_StreakScroll = D_80062A74[0];
                 D_80062A6E = D_80062A74[1];
                 D_80062A70 = D_80062A78;
                 if (g_FrameFlags & GLOBAL_FLAG_10000000) {
@@ -233,11 +233,11 @@ void Gfx_SetupScene(void) {
     }
     if (g_SceneFlags & (SCENE_FLAG_4 | SCENE_FLAG_800000)) {
         Ent_GetProperty(D_800608DC, 0x1B7, g_CameraProgress, 0, 0, 0, 0, 0, 0);
-        D_80062A28 = func_80044A70;
-        D_80062A2C = func_80042420;
-        D_80062A30 = func_80042698;
-        D_80062A34 = func_80044E48;
-        D_80062A38 = func_80044EC0;
+        D_80062A28 = Gfx_WorldGlowSetup;
+        D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = Gfx_WorldDefaultProjectQuadKeepFirst;
+        D_80062A34 = Gfx_WorldGlowDrawTriangle;
+        D_80062A38 = Gfx_WorldGlowDrawQuad;
         D_80062ACC = 0xA;
         D_80062ADC = 0x12;
         if (D_8006CD50 != 0) {
@@ -258,18 +258,18 @@ void Gfx_SetupScene(void) {
         D_80062A5C = v;
     }
     if (g_SceneFlags & SCENE_FLAG_200) {
-        D_80062A28 = func_80043B5C;
-        D_80062A2C = func_80043B74;
-        D_80062A30 = func_80043C48;
-        D_80062A34 = func_80043C2C;
-        D_80062A38 = func_80043D34;
+        D_80062A28 = Gfx_WorldWaveSetup;
+        D_80062A2C = Gfx_WorldWaveProjectTriangle;
+        D_80062A30 = Gfx_WorldWaveProjectQuad;
+        D_80062A34 = Gfx_WorldWaveDrawTriangle;
+        D_80062A38 = Gfx_WorldWaveDrawQuad;
     }
     if (g_SceneFlags & SCENE_FLAG_100) {
-        D_80062A28 = func_80042C70;
-        D_80062A2C = func_80042420;
-        D_80062A30 = func_80042698;
-        D_80062A34 = func_80042E84;
-        D_80062A38 = func_80042F08;
+        D_80062A28 = Gfx_WorldLampSetup;
+        D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = Gfx_WorldDefaultProjectQuadKeepFirst;
+        D_80062A34 = Gfx_WorldLampDrawTriangle;
+        D_80062A38 = Gfx_WorldLampDrawQuad;
         D_80062A50 = D_8006CC38 << SCALE_SHIFT;
         D_80062A54 = D_8006CC3C;
         D_80062AC0 = D_8006CD90 << SCALE_SHIFT;
@@ -292,11 +292,11 @@ void Gfx_SetupScene(void) {
         D_80062A5C = v;
     }
     if (g_SceneFlags & SCENE_FLAG_8000) {
-        D_80062A28 = func_80044980;
-        D_80062A2C = func_80042420;
-        D_80062A30 = func_800426A0;
-        D_80062A34 = func_800449B0;
-        D_80062A38 = func_80044A04;
+        D_80062A28 = Gfx_WorldTintSetup;
+        D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = Gfx_WorldDefaultProjectQuad;
+        D_80062A34 = Gfx_WorldTintDrawTriangle;
+        D_80062A38 = Gfx_WorldTintDrawQuad;
         D_80062AC0 = D_8006CD90 << SCALE_SHIFT;
         D_80062AC4 = D_8006CD94;
     }
@@ -306,11 +306,11 @@ void Gfx_SetupScene(void) {
             D_80062A48 = p[0];
             D_80062A4C = p[1];
         }
-        D_80062A28 = func_8004299C;
-        D_80062A2C = func_80042AB8;
-        D_80062A30 = func_80042B7C;
-        D_80062A34 = func_80042B44;
-        D_80062A38 = func_80042C2C;
+        D_80062A28 = Gfx_WorldSwaySetup;
+        D_80062A2C = Gfx_WorldSwayProjectTriangle;
+        D_80062A30 = Gfx_WorldSwayProjectQuad;
+        D_80062A34 = Gfx_WorldSwayDrawTriangle;
+        D_80062A38 = Gfx_WorldSwayDrawQuad;
         D_80062AC0 = D_8006CD90;
     }
     if (g_SceneFlags & SCENE_FLAG_20) {
@@ -320,21 +320,21 @@ void Gfx_SetupScene(void) {
             D_80062AB8 = p[1];
             D_80062ABC = p[2];
         }
-        D_80062A28 = func_8004399C;
-        D_80062A2C = func_80042420;
-        D_80062A30 = func_800426A0;
-        D_80062A34 = func_800439D4;
-        D_80062A38 = func_80043A84;
+        D_80062A28 = Gfx_WorldDepthFogSetup;
+        D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = Gfx_WorldDefaultProjectQuad;
+        D_80062A34 = Gfx_WorldDepthFogDrawTriangle;
+        D_80062A38 = Gfx_WorldDepthFogDrawQuad;
         D_80062AE4 = 8;
         D_80062AE0 = 0xC;
     }
     if (g_SceneFlags & SCENE_FLAG_200000) {
         if (D_8006CDC4 != 0) {
-            D_80062A28 = func_8004599C;
-            D_80062A2C = func_80042420;
-            D_80062A30 = func_800426A0;
-            D_80062A34 = func_800459A8;
-            D_80062A38 = func_80045AB4;
+            D_80062A28 = Gfx_WorldFogSetup;
+            D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+            D_80062A30 = Gfx_WorldDefaultProjectQuad;
+            D_80062A34 = Gfx_WorldFogDrawTriangle;
+            D_80062A38 = Gfx_WorldFogDrawQuad;
             D_80062A54 = D_8006CDC4;
         } else {
             p = (s32 *)Ent_GetProperty(D_800608DC, 0x1DE, g_CameraProgress, 0, 0, 0, 0, 0, 0);
@@ -343,30 +343,30 @@ void Gfx_SetupScene(void) {
                 D_80062AB8 = p[1];
                 D_80062ABC = p[2];
             }
-            D_80062A28 = func_8004399C;
-            D_80062A2C = func_80042420;
-            D_80062A30 = func_800426A0;
-            D_80062A34 = func_800439D4;
-            D_80062A38 = func_80043A84;
+            D_80062A28 = Gfx_WorldDepthFogSetup;
+            D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+            D_80062A30 = Gfx_WorldDefaultProjectQuad;
+            D_80062A34 = Gfx_WorldDepthFogDrawTriangle;
+            D_80062A38 = Gfx_WorldDepthFogDrawQuad;
             D_80062AE4 = 8;
             D_80062AE0 = 0xC;
         }
     }
     if (g_SceneFlags & SCENE_FLAG_40) {
-        D_80062A28 = func_80043D54;
-        D_80062A2C = func_80042420;
-        D_80062A30 = func_800426A0;
-        D_80062A34 = func_80043D84;
-        D_80062A38 = func_80043EA0;
+        D_80062A28 = Gfx_WorldPulseSetup;
+        D_80062A2C = Gfx_WorldDefaultProjectTriangle;
+        D_80062A30 = Gfx_WorldDefaultProjectQuad;
+        D_80062A34 = Gfx_WorldPulseDrawTriangle;
+        D_80062A38 = Gfx_WorldPulseDrawQuad;
     }
     if (g_FrameFlags & GLOBAL_FLAG_1000000) {
         frame[6] = Nsf_NameToEid(D_8005F1FC);
-        D_80062A28 = func_80045C18;
-        D_80062A2C = func_80045D88;
-        D_80062A30 = func_80045F40;
-        D_80062A34 = func_80042548;
+        D_80062A28 = Gfx_WorldLightSetup;
+        D_80062A2C = Gfx_WorldLightProjectTriangle;
+        D_80062A30 = Gfx_WorldLightProjectQuad;
+        D_80062A34 = Gfx_WorldDefaultDrawTriangle;
         D_8006CDAC = &frame[6];
-        D_80062A38 = func_80042818;
+        D_80062A38 = Gfx_WorldDefaultDrawQuad;
         D_80062AAC = func_8002FC78(&frame[6], D_8006CDB0 >> FIXED_SHIFT, 0);
         D_80062AB0 = func_8002FC78(D_8006CDAC, D_8006CDB0 >> FIXED_SHIFT, 1);
         D_80062AC8 = (func_8002FC78(D_8006CDAC, 8U, 0) + 4) & ALIGN_MASK_16;
@@ -740,13 +740,13 @@ void func_80021F4C(s32 *arg0, s32 arg1) {
 INCLUDE_ASM("asm/nonmatchings/game/80020A24", func_80021F4C);
 #endif
 
-extern s8 D_8005B99B;
+extern s8 g_CameraCutGo;
 extern s32 D_8005B9C4;
 extern s32 D_800608F8;
 
 void func_800221DC(void) {
     D_800608F8 = 0;
-    if (D_8005B99B != 0) {
+    if (g_CameraCutGo != 0) {
         D_8005B9C4 = 0;
         return;
     }
@@ -1183,15 +1183,15 @@ extern s32 D_8005BADC;
 extern s32 D_8005BAE0;
 extern s32 g_CameraPath;
 
-void func_80022E74(s32 *arg0) {
+void Cam_PreparedCut(s32 *arg0) {
     s32 args[3];
     Unk80022E74 *p;
 
     args[0] = arg0[0];
     args[1] = arg0[1];
     args[2] = arg0[2];
-    if (D_8005B99B != 0) {
-        p = (Unk80022E74 *)Nsf_OpenEntry(&D_8005B99B + UNK_80014260_OFFSET, UNK_80014260_FLAGS, 0);
+    if (g_CameraCutGo != 0) {
+        p = (Unk80022E74 *)Nsf_OpenEntry(&g_CameraCutGo + UNK_80014260_OFFSET, UNK_80014260_FLAGS, 0);
         Cam_MoveAlongPath((s32)p,
                       ((s32 *)p)[(UNK_FIELD_OFFSET / 4) + D_8005BADC * UNK_TABLE_STRIDE + p->unk_10->unk_184],
                       D_8005BAE0, 0);
@@ -1204,7 +1204,7 @@ void func_80022E74(s32 *arg0) {
     }
 }
 #else
-INCLUDE_ASM("asm/nonmatchings/game/80020A24", func_80022E74);
+INCLUDE_ASM("asm/nonmatchings/game/80020A24", Cam_PreparedCut);
 #endif
 
 #define STATUS_DONE 5
@@ -1230,7 +1230,7 @@ extern s32 g_CurrentZone[];
 #define ARG_FLAG 2
 #define SHIFT_8 8
 
-void func_80022F58(s32 *arg0) {
+void Cam_ZoneWalk(s32 *arg0) {
     s32 out[SEARCH_OUT_WORDS];
     s32 in[SEARCH_ARGS];
 
@@ -1420,7 +1420,7 @@ void func_800231B0(s32 *arg0) {
         } else {
             /* no fade */
         }
-        if ((D_8005B99B == 0) && (D_80060918.unk0 != EASE_TARGET_NONE) && (g_CameraPathKind != EASE_DISABLED_MODE)) {
+        if ((g_CameraCutGo == 0) && (D_80060918.unk0 != EASE_TARGET_NONE) && (g_CameraPathKind != EASE_DISABLED_MODE)) {
             var_s1 = func_800312F0(D_80060918.unk0, var_s1, EASE_ARG_C, EASE_ARG_D);
             var_s2 = func_800312F0(D_8006091C, var_s2, EASE_ARG_C, EASE_ARG_D);
             var_s3 = func_800312F0(D_80060920, var_s3, EASE_ARG_C, EASE_ARG_D);

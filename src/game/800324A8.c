@@ -1081,7 +1081,7 @@ INCLUDE_ASM("asm/nonmatchings/game/800324A8", Snd_SetMusicVolume);
 #endif
 
 extern s32 g_MusicVolume;
-extern s32 D_8005F3EC;
+extern s32 g_LevelId;
 s32 D_8005F2F4;
 s32 D_8005F39C;
 s16 g_SndSepAccess;
@@ -1095,7 +1095,7 @@ void Snd_InitSequencer(void) {
     D_8005F39C = 0;
     g_SndSepAccess = -1;
     D_8005F3E0 = -1;
-    switch (D_8005F3EC) {
+    switch (g_LevelId) {
     case 2: case 5: case 6: case 7: case 8: case 9:
     case 16: case 18: case 25: case 26: case 32: case 38:
         D_8005F304 = 0x12;

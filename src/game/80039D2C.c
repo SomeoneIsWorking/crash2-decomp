@@ -434,40 +434,40 @@ EQUIV_NONNULL(func_80044334, 0)
 EQUIV_NONNULL(func_80044334, 1)
 EQUIV_NONNULL(func_80044334, 2)
 EQUIV_RUNS(func_8004400C, func_80042FD0, func_80043074, func_80043090, func_80043110, func_80043118)
-EQUIV_RUNS(func_8004400C, func_80043270, func_800433A4, func_800435F4, func_80043658, func_800436C8)
+EQUIV_RUNS(func_8004400C, func_80043270, func_800433A4, func_800435F4, Gfx_MorphOpenStreams, func_800436C8)
 EQUIV_RUNS(func_8004400C, func_800436F4, func_80043750, func_80043764, func_80043778, func_8004378C)
-EQUIV_RUNS(func_8004400C, func_8004379C, func_800437BC, func_800437D8, func_800437F4, func_8004399C)
-EQUIV_RUNS(func_8004400C, func_800439D4, func_80043A84, func_80043B5C, func_80043B74, func_80043C2C)
-EQUIV_RUNS(func_8004400C, func_80043C48, func_80043D34, func_80043D54, func_80043D84, func_80043EA0)
+EQUIV_RUNS(func_8004400C, func_8004379C, func_800437BC, func_800437D8, func_800437F4, Gfx_WorldDepthFogSetup)
+EQUIV_RUNS(func_8004400C, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle)
+EQUIV_RUNS(func_8004400C, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawQuad, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
 EQUIV_RUNS(func_8004400C, func_800432F4, func_80043310, func_80043324, func_80043374, func_800434EC)
 EQUIV_RUNS(func_8004400C, func_80043504, func_8004351C, func_80043554, func_80043594)
 EQUIV_RUNS(func_8004400C, func_8004380C)
 EQUIV_RUNS(func_80044178, func_80042FD0, func_80043074, func_80043090, func_80043110, func_80043118)
-EQUIV_RUNS(func_80044178, func_80043270, func_800433A4, func_800435F4, func_80043658, func_800436C8)
+EQUIV_RUNS(func_80044178, func_80043270, func_800433A4, func_800435F4, Gfx_MorphOpenStreams, func_800436C8)
 EQUIV_RUNS(func_80044178, func_800436F4, func_80043750, func_80043764, func_80043778, func_8004378C)
-EQUIV_RUNS(func_80044178, func_8004379C, func_800437BC, func_800437D8, func_800437F4, func_8004399C)
-EQUIV_RUNS(func_80044178, func_800439D4, func_80043A84, func_80043B5C, func_80043B74, func_80043C2C)
-EQUIV_RUNS(func_80044178, func_80043C48, func_80043D34, func_80043D54, func_80043D84, func_80043EA0)
+EQUIV_RUNS(func_80044178, func_8004379C, func_800437BC, func_800437D8, func_800437F4, Gfx_WorldDepthFogSetup)
+EQUIV_RUNS(func_80044178, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle)
+EQUIV_RUNS(func_80044178, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawQuad, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
 EQUIV_RUNS(func_80044178, func_8004400C)
 EQUIV_RUNS(func_80044178, func_800432F4, func_80043310, func_80043324, func_80043374, func_800434EC)
 EQUIV_RUNS(func_80044178, func_80043504, func_8004351C, func_80043554, func_80043594)
 EQUIV_RUNS(func_80044178, func_8004380C)
 EQUIV_RUNS(func_8004427C, func_80042FD0, func_80043074, func_80043090, func_80043110, func_80043118)
-EQUIV_RUNS(func_8004427C, func_80043270, func_800433A4, func_800435F4, func_80043658, func_800436C8)
+EQUIV_RUNS(func_8004427C, func_80043270, func_800433A4, func_800435F4, Gfx_MorphOpenStreams, func_800436C8)
 EQUIV_RUNS(func_8004427C, func_800436F4, func_80043750, func_80043764, func_80043778, func_8004378C)
-EQUIV_RUNS(func_8004427C, func_8004379C, func_800437BC, func_800437D8, func_800437F4, func_8004399C)
-EQUIV_RUNS(func_8004427C, func_800439D4, func_80043A84, func_80043B5C, func_80043B74, func_80043C2C)
-EQUIV_RUNS(func_8004427C, func_80043C48, func_80043D34, func_80043D54, func_80043D84, func_80043EA0)
+EQUIV_RUNS(func_8004427C, func_8004379C, func_800437BC, func_800437D8, func_800437F4, Gfx_WorldDepthFogSetup)
+EQUIV_RUNS(func_8004427C, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle)
+EQUIV_RUNS(func_8004427C, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawQuad, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
 EQUIV_RUNS(func_8004427C, func_8004400C, func_80044178)
 EQUIV_RUNS(func_8004427C, func_800432F4, func_80043310, func_80043324, func_80043374, func_800434EC)
 EQUIV_RUNS(func_8004427C, func_80043504, func_8004351C, func_80043554, func_80043594)
 EQUIV_RUNS(func_8004427C, func_8004380C)
 EQUIV_RUNS(func_80044334, func_80042FD0, func_80043074, func_80043090, func_80043110, func_80043118)
-EQUIV_RUNS(func_80044334, func_80043270, func_800433A4, func_800435F4, func_80043658, func_800436C8)
+EQUIV_RUNS(func_80044334, func_80043270, func_800433A4, func_800435F4, Gfx_MorphOpenStreams, func_800436C8)
 EQUIV_RUNS(func_80044334, func_800436F4, func_80043750, func_80043764, func_80043778, func_8004378C)
-EQUIV_RUNS(func_80044334, func_8004379C, func_800437BC, func_800437D8, func_800437F4, func_8004399C)
-EQUIV_RUNS(func_80044334, func_800439D4, func_80043A84, func_80043B5C, func_80043B74, func_80043C2C)
-EQUIV_RUNS(func_80044334, func_80043C48, func_80043D34, func_80043D54, func_80043D84, func_80043EA0)
+EQUIV_RUNS(func_80044334, func_8004379C, func_800437BC, func_800437D8, func_800437F4, Gfx_WorldDepthFogSetup)
+EQUIV_RUNS(func_80044334, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle)
+EQUIV_RUNS(func_80044334, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawQuad, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
 EQUIV_RUNS(func_80044334, func_8004400C, func_80044178, func_8004427C)
 EQUIV_RUNS(func_80044334, func_800432F4, func_80043310, func_80043324, func_80043374, func_800434EC)
 EQUIV_RUNS(func_80044334, func_80043504, func_8004351C, func_80043554, func_80043594)
@@ -498,7 +498,7 @@ void func_80044334(u32 *matrix, s32 *angles, s32 *scale, s32 *factors) {
     turned_matrix(matrix, rotation_z, angles[2], angles[0], rotation_y, angles[1], scale, factors);
 }
 
-void func_8003DD0C(void) {
+void Gfx_WorldDefaultSetup(void) {
 }
 
 /* The integer square root, digit by digit in base 4 */
@@ -1833,7 +1833,7 @@ void func_80045218(s32 count, void *frame, void *scene) {
 /* The world renderer: Gfx_DrawWorlds walks the zone's sort list and draws each polygon with the scene's mode
  * (docs/TARGET.md, "The world renderer") */
 
-/* The light's walk over its grid (func_800461E0), as the retail code keeps it: each value's start of the row, current
+/* The light's walk over its grid (Gfx_WorldLightWalk), as the retail code keeps it: each value's start of the row, current
  * value, step along a row (toward the polygon's second corner) and down the rows (toward its third). x, y and z are in
  * 8ths; red and green, the distances from Crash along z and x, and the texture's u and v go in pairs (the low half
  * first), bit 15 cleared after each step so that the low half's carry stays out of the high one */
@@ -2054,7 +2054,7 @@ SCRATCH_AT(worlds, 0x280);
 /* The camera's position in whole units, from 24.8 */
 #define CAMERA_SHIFT 8
 
-extern u8 D_8005C724[];
+extern u8 g_WorldDepthShifts[];
 
 /* A vertex's colour, from the world's colour table */
 static u32 vertex_colour(WorldPass *pass, s32 vertex) {
@@ -2185,7 +2185,7 @@ static void triangle_texture(WorldPass *pass, u32 *words) {
 }
 
 /* The default mode's triangle drawer: a shaded triangle, textured unless its material is 0 */
-void func_80042548(WorldPass *pass) {
+void Gfx_WorldDefaultDrawTriangle(WorldPass *pass) {
     u32 *primitive = pass->next;
     u32 words[3];
     u32 first, second, third;
@@ -2223,7 +2223,7 @@ void func_80042548(WorldPass *pass) {
 
 /* The default mode's quad drawer: a shaded quad, textured unless its material is 0; its first corner's position the
  * projector wrote */
-void func_80042818(WorldPass *pass) {
+void Gfx_WorldDefaultDrawQuad(WorldPass *pass) {
     u32 *primitive = pass->next;
     u32 *corners;
     u32 first, second, third;
@@ -2281,7 +2281,7 @@ static void read_polygon(WorldRecord *record, u32 entry) {
 
 /* The default mode's triangle projector: its three corners, culled off the screen, then drawn; the next polygon read
  * after its first corner's colour (WorldPass) */
-void func_80042420(WorldPass *pass) {
+void Gfx_WorldDefaultProjectTriangle(WorldPass *pass) {
     u32 points[3];
 
     Gte_Rtpt();
@@ -2304,7 +2304,7 @@ void func_80042420(WorldPass *pass) {
 /* The default mode's quad projector: its first three corners, then the fourth (RTPS pushing the first out), culled off
  * the screen, then drawn; the first corner's position and depth are kept in the scratchpad, the position also written
  * into the primitive, drawn or not */
-void func_800426A0(WorldPass *pass) {
+void Gfx_WorldDefaultProjectQuad(WorldPass *pass) {
     u32 points[4];
 
     Gte_Rtpt();
@@ -2422,19 +2422,19 @@ static void fog_colours(WorldPass *pass, s32 corners) {
 }
 
 /* The fogged mode's setup (the scene's flag 0x200000 with D_8006CDC4 set): the fog's depth into the scratchpad */
-void func_8004599C(WorldScene *scene) {
+void Gfx_WorldFogSetup(WorldScene *scene) {
     WORLD_SCRATCH->shade = scene->shade;
 }
 
 /* The fogged mode's drawers: the default ones, the corners' colours fogged first */
-void func_800459A8(WorldPass *pass) {
+void Gfx_WorldFogDrawTriangle(WorldPass *pass) {
     fog_colours(pass, TRIANGLE_CORNERS);
-    func_80042548(pass);
+    Gfx_WorldDefaultDrawTriangle(pass);
 }
 
-void func_80045AB4(WorldPass *pass) {
+void Gfx_WorldFogDrawQuad(WorldPass *pass) {
     fog_colours(pass, QUAD_CORNERS);
-    func_80042818(pass);
+    Gfx_WorldDefaultDrawQuad(pass);
 }
 
 /* The depth fog's colour: a component in each of bits 4 to 11, 12 to 19 and 20 to 27 */
@@ -2449,7 +2449,7 @@ void func_80045AB4(WorldPass *pass) {
 
 /* The depth fog's mode (the camera's flags 0x20, or 0x200000 without D_8006CDC4): the far colour into the GTE, its
  * shift and starting depth into the scratchpad */
-void func_8004399C(WorldScene *scene) {
+void Gfx_WorldDepthFogSetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
     u32 colour = scene->depth_fog_colour;
 
@@ -2496,7 +2496,7 @@ static s32 depth_fog(WorldPass *pass, s32 corner, u32 depth) {
 
 /* The depth fog's drawers: the corners fogged by their depths (the quad's first kept by its projector), then the
  * default drawer, or a black flat polygon where the last corner was fogged and every colour came out 0 */
-void func_800439D4(WorldPass *pass) {
+void Gfx_WorldDepthFogDrawTriangle(WorldPass *pass) {
     u32 sz1, sz2, sz3;
     s32 fogged;
 
@@ -2509,11 +2509,11 @@ void func_800439D4(WorldPass *pass) {
     if (fogged && (pass->colour[0] | pass->colour[1] | pass->colour[2]) == 0) {
         flat_black(pass, TRIANGLE_CORNERS);
     } else {
-        func_80042548(pass);
+        Gfx_WorldDefaultDrawTriangle(pass);
     }
 }
 
-void func_80043A84(WorldPass *pass) {
+void Gfx_WorldDepthFogDrawQuad(WorldPass *pass) {
     u32 sz1, sz2, sz3;
     s32 fogged;
 
@@ -2527,7 +2527,7 @@ void func_80043A84(WorldPass *pass) {
     if (fogged && (pass->colour[0] | pass->colour[1] | pass->colour[2] | pass->colour[3]) == 0) {
         flat_black(pass, QUAD_CORNERS);
     } else {
-        func_80042818(pass);
+        Gfx_WorldDefaultDrawQuad(pass);
     }
 }
 
@@ -2536,7 +2536,7 @@ void func_80043A84(WorldPass *pass) {
 
 /* The tinted mode (the camera's flag 0x8000): the tint's colour into the GTE's far colour, its depth into the
  * scratchpad */
-void func_80044980(WorldScene *scene) {
+void Gfx_WorldTintSetup(WorldScene *scene) {
     u32 colour = scene->tint_colour;
 
     GTE_WRITE_CONTROL(GTE_RFC, (colour >> DEPTH_FOG_RED_SHIFT) & DEPTH_FOG_COMPONENT_MASK);
@@ -2562,14 +2562,14 @@ static void tint_colours(WorldPass *pass, s32 corners) {
 }
 
 /* The tinted mode's drawers: the default ones, the tinted vertices' colours moved first */
-void func_800449B0(WorldPass *pass) {
+void Gfx_WorldTintDrawTriangle(WorldPass *pass) {
     tint_colours(pass, TRIANGLE_CORNERS);
-    func_80042548(pass);
+    Gfx_WorldDefaultDrawTriangle(pass);
 }
 
-void func_80044A04(WorldPass *pass) {
+void Gfx_WorldTintDrawQuad(WorldPass *pass) {
     tint_colours(pass, QUAD_CORNERS);
-    func_80042818(pass);
+    Gfx_WorldDefaultDrawQuad(pass);
 }
 
 /* The pulse: a triangle wave of the clock, 0 to 0x800 and back every 32 ticks */
@@ -2586,7 +2586,7 @@ void func_80044A04(WorldPass *pass) {
 #define DIM_SPAN_WAVING 0x3A0
 
 /* The pulsing mode (the camera's flag 0x40): a black far colour, and the pulse into the scratchpad */
-void func_80043D54(WorldScene *scene) {
+void Gfx_WorldPulseSetup(WorldScene *scene) {
     s32 pulse = ((u32)WORLD_SCRATCH->clock << PULSE_SHIFT) & PULSE_MASK;
 
     GTE_WRITE_CONTROL(GTE_RFC, 0);
@@ -2667,12 +2667,12 @@ static void pulse_polygon(WorldPass *pass, s32 corners, WorldStep draw) {
     draw(pass);
 }
 
-void func_80043D84(WorldPass *pass) {
-    pulse_polygon(pass, TRIANGLE_CORNERS, func_80042548);
+void Gfx_WorldPulseDrawTriangle(WorldPass *pass) {
+    pulse_polygon(pass, TRIANGLE_CORNERS, Gfx_WorldDefaultDrawTriangle);
 }
 
-void func_80043EA0(WorldPass *pass) {
-    pulse_polygon(pass, QUAD_CORNERS, func_80042818);
+void Gfx_WorldPulseDrawQuad(WorldPass *pass) {
+    pulse_polygon(pass, QUAD_CORNERS, Gfx_WorldDefaultDrawQuad);
 }
 
 /* A lamp's light at a vertex: from LAMP_REACH less how far the vertex is along z, y and x (less LAMP_FLAT more), none
@@ -2701,7 +2701,7 @@ static void colour_components(u32 *components, u32 colour, s32 red_high) {
 }
 
 /* The lit mode (the camera's flag 0x100): the lamps' colours, positions and the tint into the scratchpad */
-void func_80042C70(WorldScene *scene) {
+void Gfx_WorldLampSetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
     u32 lamp_far[AXES], lamp_full[AXES], tint_far[AXES];
     s32 axis;
@@ -2756,7 +2756,7 @@ static u32 lamp_light(u32 xy, s32 z, u32 *lamp) {
     }
 }
 
-/* A corner lit (func_80042D10): its vertex's vector and word, its colour in the scratchpad; the result is the GTE's
+/* A corner lit (Gfx_WorldLampCorner): its vertex's vector and word, its colour in the scratchpad; the result is the GTE's
  * last colour (RGB2), left as it was for an unlit vertex */
 static void lamp_corner(u32 xy, s32 z, u32 word) {
     WorldScratch *scratch = WORLD_SCRATCH;
@@ -2844,21 +2844,21 @@ static void lit_vectors(WorldPass *pass, s32 corners, u32 (*vectors)[2]) {
 }
 
 /* The lit modes' quad projector: the first corner's vector kept before the default one pushes it out */
-void func_80042698(WorldPass *pass) {
+void Gfx_WorldDefaultProjectQuadKeepFirst(WorldPass *pass) {
     GTE_STORE_DATA(GTE_VXY0, WORLD_SCRATCH->quad_first_vxy);
     GTE_STORE_DATA(GTE_VZ0, WORLD_SCRATCH->quad_first_vz);
-    func_800426A0(pass);
+    Gfx_WorldDefaultProjectQuad(pass);
 }
 
 /* The lit mode's drawers: the default ones, the corners lit first */
-void func_80042E84(WorldPass *pass) {
+void Gfx_WorldLampDrawTriangle(WorldPass *pass) {
     lamp_colours(pass, TRIANGLE_CORNERS);
-    func_80042548(pass);
+    Gfx_WorldDefaultDrawTriangle(pass);
 }
 
-void func_80042F08(WorldPass *pass) {
+void Gfx_WorldLampDrawQuad(WorldPass *pass) {
     lamp_colours(pass, QUAD_CORNERS);
-    func_80042818(pass);
+    Gfx_WorldDefaultDrawQuad(pass);
 }
 
 /* The glowing mode's lamps: what is left of a lamp's reach at a vertex lights it; its first corner tries the lamps
@@ -2873,7 +2873,7 @@ void func_80042F08(WorldPass *pass) {
 enum { GLOW_NONE, GLOW_ONE, GLOW_BOTH };
 
 /* The glowing mode (the camera's flags 4 or 0x800000): a black far colour, the lamps' positions into the scratchpad */
-void func_80044A70(WorldScene *scene) {
+void Gfx_WorldGlowSetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
 
     GTE_WRITE_CONTROL(GTE_RFC, 0);
@@ -3008,17 +3008,17 @@ static s32 glow_colours(WorldPass *pass, s32 corners) {
 }
 
 /* The glowing mode's drawers: the default ones, the corners lit by the lamps first, or a black flat polygon */
-void func_80044E48(WorldPass *pass) {
+void Gfx_WorldGlowDrawTriangle(WorldPass *pass) {
     if (!glow_colours(pass, TRIANGLE_CORNERS)) {
-        func_80042548(pass);
+        Gfx_WorldDefaultDrawTriangle(pass);
     } else {
         /* Drawn black */
     }
 }
 
-void func_80044EC0(WorldPass *pass) {
+void Gfx_WorldGlowDrawQuad(WorldPass *pass) {
     if (!glow_colours(pass, QUAD_CORNERS)) {
-        func_80042818(pass);
+        Gfx_WorldDefaultDrawQuad(pass);
     } else {
         /* Drawn black */
     }
@@ -3031,7 +3031,7 @@ void func_80044EC0(WorldPass *pass) {
 #define WAVE_MASK 0xF
 
 /* The waving mode (the camera's flag 0x200): the waves' phase from the camera's position */
-void func_80043B5C(WorldScene *scene) {
+void Gfx_WorldWaveSetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
 
     scratch->wave_phase = scratch->camera_x + scratch->camera_y;
@@ -3046,7 +3046,7 @@ static u32 waved(u32 xy, u32 phase) {
 
 /* The waving mode's projectors: the waving corners moved in the GTE's vectors (a quad's fourth in the pass), then the
  * default projectors */
-void func_80043B74(WorldPass *pass) {
+void Gfx_WorldWaveProjectTriangle(WorldPass *pass) {
     u32 phase = WORLD_SCRATCH->wave_phase;
     u32 xy;
 
@@ -3068,10 +3068,10 @@ void func_80043B74(WorldPass *pass) {
     } else {
         /* Still */
     }
-    func_80042420(pass);
+    Gfx_WorldDefaultProjectTriangle(pass);
 }
 
-void func_80043C48(WorldPass *pass) {
+void Gfx_WorldWaveProjectQuad(WorldPass *pass) {
     u32 phase = WORLD_SCRATCH->wave_phase;
     u32 xy;
 
@@ -3098,7 +3098,7 @@ void func_80043C48(WorldPass *pass) {
     } else {
         /* Still */
     }
-    func_800426A0(pass);
+    Gfx_WorldDefaultProjectQuad(pass);
 }
 
 /* The waving mode's drawers: a polygon whose vertices are all tinted dims by depth (none drawn left black), else the
@@ -3118,12 +3118,12 @@ static void wave_polygon(WorldPass *pass, s32 corners, WorldStep draw) {
     }
 }
 
-void func_80043C2C(WorldPass *pass) {
-    wave_polygon(pass, TRIANGLE_CORNERS, func_80042548);
+void Gfx_WorldWaveDrawTriangle(WorldPass *pass) {
+    wave_polygon(pass, TRIANGLE_CORNERS, Gfx_WorldDefaultDrawTriangle);
 }
 
-void func_80043D34(WorldPass *pass) {
-    wave_polygon(pass, QUAD_CORNERS, func_80042818);
+void Gfx_WorldWaveDrawQuad(WorldPass *pass) {
+    wave_polygon(pass, QUAD_CORNERS, Gfx_WorldDefaultDrawQuad);
 }
 
 /* The swaying vertices (bit 18 of their words) move by a sine of their position, the camera's and the clock: its
@@ -3138,7 +3138,7 @@ void func_80043D34(WorldPass *pass) {
 
 /* The swaying mode (the camera's flag 8): the sway's phase from the camera's position, its replacement colour, clock
  * shift and size into the scratchpad */
-void func_8004299C(WorldScene *scene) {
+void Gfx_WorldSwaySetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
 
     scratch->wave_phase = scratch->camera_x + scratch->camera_z;
@@ -3147,7 +3147,7 @@ void func_8004299C(WorldScene *scene) {
     scratch->sway_scale = scene->sway_scale;
 }
 
-/* A swaying vertex moved (func_800429D0): its VXY pair and z by the sine and cosine of its angle, shifted by the sway's
+/* A swaying vertex moved (Gfx_WorldSway): its VXY pair and z by the sine and cosine of its angle, shifted by the sway's
  * size, the quadrant (bits 4 and 5 of the angle) choosing which goes where and its sign */
 static void swayed(u32 *xy, u32 *z, s32 clock, s32 scale, u32 phase) {
     s32 angle = (s32)(*z + phase + *xy) >> SWAY_SHIFT;
@@ -3236,14 +3236,14 @@ static void sway_corners(WorldPass *pass, s32 corners) {
     }
 }
 
-void func_80042AB8(WorldPass *pass) {
+void Gfx_WorldSwayProjectTriangle(WorldPass *pass) {
     sway_corners(pass, TRIANGLE_CORNERS);
-    func_80042420(pass);
+    Gfx_WorldDefaultProjectTriangle(pass);
 }
 
-void func_80042B7C(WorldPass *pass) {
+void Gfx_WorldSwayProjectQuad(WorldPass *pass) {
     sway_corners(pass, QUAD_CORNERS);
-    func_800426A0(pass);
+    Gfx_WorldDefaultProjectQuad(pass);
 }
 
 /* The swaying mode's drawers: the tinted vertices' corners in its replacement colour, when it isn't 0, then the default
@@ -3265,14 +3265,14 @@ static void sway_colours(WorldPass *pass, s32 corners) {
     }
 }
 
-void func_80042B44(WorldPass *pass) {
+void Gfx_WorldSwayDrawTriangle(WorldPass *pass) {
     sway_colours(pass, TRIANGLE_CORNERS);
-    func_80042548(pass);
+    Gfx_WorldDefaultDrawTriangle(pass);
 }
 
-void func_80042C2C(WorldPass *pass) {
+void Gfx_WorldSwayDrawQuad(WorldPass *pass) {
     sway_colours(pass, QUAD_CORNERS);
-    func_80042818(pass);
+    Gfx_WorldDefaultDrawQuad(pass);
 }
 
 /* The light around Crash (the game's flag 0x1000000, its light's entry loaded): a polygon with a lit vertex (bit 18)
@@ -3281,7 +3281,7 @@ void func_80042C2C(WorldPass *pass) {
  * them, each in its own slot, with the polygon itself 40 slots farther */
 #define LIGHT_CENTRE 0x200
 #define LIT_VERTEX VERTEX_BIT_18
-/* Where func_800461E0, alone, keeps its return address */
+/* Where Gfx_WorldLightWalk, alone, keeps its return address */
 #define LIGHT_RETURN 0x1F80018C
 #define LIGHT_RETURN_BYTES 4
 #define LIGHT_NEAR_MASK 0xFC00
@@ -3314,13 +3314,13 @@ typedef struct {
 } LightPoint;
 
 /* The triangles of the grid: strips of point indices, each started by one with bit 7 set, the list ended by -1 */
-extern s8 D_8005C6D0[];
+extern s8 g_LightStrips[];
 #define STRIP_START 0x80
 #define STRIP_INDEX_MASK 0x7F
 #define STRIPS_END (-1)
 
 /* The light's mode: a black far colour and depth, its maps, its grid's buffer and Crash's place into the scratchpad */
-void func_80045C18(WorldScene *scene) {
+void Gfx_WorldLightSetup(WorldScene *scene) {
     WorldScratch *scratch = WORLD_SCRATCH;
     s32 x, z;
 
@@ -3367,7 +3367,7 @@ static s32 light_near(WorldPass *pass, s32 corners) {
              ((scratch->light_x - xy[2]) & LIGHT_NEAR_MASK));
 }
 
-/* One of the light's triangles (func_80045CAC): shaded, textured with the light's texture words when the polygon is,
+/* One of the light's triangles (Gfx_WorldLightLink): shaded, textured with the light's texture words when the polygon is,
  * into its own slot unless that is below the lowest linked so far (own_slot 0: linked as the other polygons) */
 static void light_emit(WorldPass *pass, u32 *slot, s32 own_slot, s32 textured, u32 *colours, u32 *screens) {
     WorldScratch *scratch = WORLD_SCRATCH;
@@ -3404,7 +3404,7 @@ static void light_emit(WorldPass *pass, u32 *slot, s32 own_slot, s32 textured, u
     }
 }
 
-/* A triangle of three grid points (func_80045C5C): none if one is unlit, else into the slot of their depth, a little
+/* A triangle of three grid points (Gfx_WorldLightLinkOwn): none if one is unlit, else into the slot of their depth, a little
  * nearer than their polygon's */
 static void light_points(WorldPass *pass, s32 textured, LightPoint **points) {
     u32 colours[3], screens[3];
@@ -3434,7 +3434,7 @@ static void light_points(WorldPass *pass, s32 textured, LightPoint **points) {
     light_emit(pass, slot, 1, textured, colours, screens);
 }
 
-/* A lit triangle (func_800461E0): its corners on the GTE (vectors, screen positions and depths) with their colours; the
+/* A lit triangle (Gfx_WorldLightWalk): its corners on the GTE (vectors, screen positions and depths) with their colours; the
  * grid walked, then drawn by the strip list, then the triangle itself */
 static void light_triangle(WorldPass *pass, u32 material, u32 first, u32 second, u32 third) {
     WorldScratch *scratch = WORLD_SCRATCH;
@@ -3578,7 +3578,7 @@ static void light_triangle(WorldPass *pass, u32 material, u32 first, u32 second,
         walk->z = walk->z_row;
     }
 
-    strip = D_8005C6D0;
+    strip = g_LightStrips;
     next = *strip++;
     while (next != STRIPS_END) {
         points[0] = (LightPoint *)scratch->light_grid + (next & STRIP_INDEX_MASK);
@@ -3614,12 +3614,12 @@ static void light_triangle(WorldPass *pass, u32 material, u32 first, u32 second,
 /* The light's projectors: an unlit polygon goes to the default ones; a lit one is projected, culled and coloured here,
  * its next polygon read after its first colour, and drawn by the light (a quad as its last three corners' triangle,
  * then its first three's), not by the scene's drawers */
-void func_80045D88(WorldPass *pass) {
+void Gfx_WorldLightProjectTriangle(WorldPass *pass) {
     WorldScratch *scratch = WORLD_SCRATCH;
     u32 points[3];
 
     if (!light_near(pass, TRIANGLE_CORNERS)) {
-        func_80042420(pass);
+        Gfx_WorldDefaultProjectTriangle(pass);
         return;
     } else {
         Gte_Rtpt();
@@ -3641,12 +3641,12 @@ void func_80045D88(WorldPass *pass) {
     light_triangle(pass, pass->material, pass->colour[0], pass->colour[1], pass->colour[2]);
 }
 
-void func_80045F40(WorldPass *pass) {
+void Gfx_WorldLightProjectQuad(WorldPass *pass) {
     WorldScratch *scratch = WORLD_SCRATCH;
     u32 points[4];
 
     if (!light_near(pass, QUAD_CORNERS)) {
-        func_800426A0(pass);
+        Gfx_WorldDefaultProjectQuad(pass);
         return;
     } else {
         Gte_Rtpt();
@@ -3717,7 +3717,7 @@ typedef char check_frame[((u32)&((GfxFrame *)0)->ot[OT_SLOTS] == FRAME_BYTES) ? 
  * apart. A sort list holds 1 to SORT_LIST_ENTRIES entries: the disc's whole lists hold 1 to 1,026 but one of 0
  * (S2/S0000022.NSF, an SLST's last item, 4 bytes after an empty delta), which the retail code can't draw (it reads on
  * below the list); the deltas build into Gfx_AllocSortLists's buffers. The scene's five words from 0x10 are one of the
- * 10 modes Gfx_SetDefaultSceneMode and Gfx_SetupScene store. The default mode's setup is func_8003DD0C, an empty function: a call
+ * 10 modes Gfx_SetDefaultSceneMode and Gfx_SetupScene store. The default mode's setup is Gfx_WorldDefaultSetup, an empty function: a call
  * to it leaves $v1, the scratchpad's base the retail code keeps across it. The group's parts go with it; the other
  * functions between them (the object renderers' routines and their helpers) stay, never reached */
 EQUIV_SCRATCH(Gfx_DrawWorlds, SAVE_AREA, SAVE_AREA_BYTES)
@@ -3729,30 +3729,30 @@ EQUIV_BUFFER(Gfx_DrawWorlds, 0, SORT_LIST_BYTES)
 EQUIV_BUFFER(Gfx_DrawWorlds, 1, FRAME_BYTES)
 EQUIV_BUFFER(Gfx_DrawWorlds, 2, WORLD_SCENE_BYTES)
 EQUIV_HALF(Gfx_DrawWorlds, 0, 0, 1, SORT_LIST_ENTRIES)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_8003DD0C, func_80042420, func_800426A0, func_80042548, func_80042818)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_8004599C, func_80042420, func_800426A0, func_800459A8, func_80045AB4)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_8004399C, func_80042420, func_800426A0, func_800439D4, func_80043A84)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80044980, func_80042420, func_800426A0, func_800449B0, func_80044A04)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80043D54, func_80042420, func_800426A0, func_80043D84, func_80043EA0)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80042C70, func_80042420, func_80042698, func_80042E84, func_80042F08)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80044A70, func_80042420, func_80042698, func_80044E48, func_80044EC0)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80043B5C, func_80043B74, func_80043C48, func_80043C2C, func_80043D34)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_8004299C, func_80042AB8, func_80042B7C, func_80042B44, func_80042C2C)
-EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, func_80045C18, func_80045D88, func_80045F40, func_80042548, func_80042818)
-EQUIV_KEEPS(Gfx_DrawWorlds, func_8003DD0C, v1)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80042420, func_80042548, func_800426A0, func_80042818)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_8004599C, func_800459A8, func_80045AB4)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_8004399C, func_800439D4, func_80043A84)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80044980, func_800449B0, func_80044A04)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80043D54, func_80043D84, func_80043EA0)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80042698, func_80042C70, func_80042D10, func_80042E84, func_80042F08)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80044A70, func_80044BB4, func_80044E48, func_80044EC0)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80043B5C, func_80043B74, func_80043C2C, func_80043C48, func_80043D34)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_8004299C, func_800429D0, func_80042AB8, func_80042B44, func_80042B7C)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80042C2C, func_80045C18, func_80045C5C, func_80045CAC, func_80045D88)
-HANDWRITTEN_PARTS(Gfx_DrawWorlds, func_80045F40, func_800461E0)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldDefaultSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldDefaultDrawTriangle, Gfx_WorldDefaultDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldFogSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldFogDrawTriangle, Gfx_WorldFogDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldDepthFogSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldTintSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldTintDrawTriangle, Gfx_WorldTintDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldPulseSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldLampSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuadKeepFirst, Gfx_WorldLampDrawTriangle, Gfx_WorldLampDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldGlowSetup, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultProjectQuadKeepFirst, Gfx_WorldGlowDrawTriangle, Gfx_WorldGlowDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawTriangle, Gfx_WorldWaveDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldSwaySetup, Gfx_WorldSwayProjectTriangle, Gfx_WorldSwayProjectQuad, Gfx_WorldSwayDrawTriangle, Gfx_WorldSwayDrawQuad)
+EQUIV_WORDS(Gfx_DrawWorlds, 2, 0x10, Gfx_WorldLightSetup, Gfx_WorldLightProjectTriangle, Gfx_WorldLightProjectQuad, Gfx_WorldDefaultDrawTriangle, Gfx_WorldDefaultDrawQuad)
+EQUIV_KEEPS(Gfx_DrawWorlds, Gfx_WorldDefaultSetup, v1)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultDrawTriangle, Gfx_WorldDefaultProjectQuad, Gfx_WorldDefaultDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldFogSetup, Gfx_WorldFogDrawTriangle, Gfx_WorldFogDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldDepthFogSetup, Gfx_WorldDepthFogDrawTriangle, Gfx_WorldDepthFogDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldTintSetup, Gfx_WorldTintDrawTriangle, Gfx_WorldTintDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldDefaultProjectQuadKeepFirst, Gfx_WorldLampSetup, Gfx_WorldLampCorner, Gfx_WorldLampDrawTriangle, Gfx_WorldLampDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldGlowSetup, Gfx_WorldGlowLight, Gfx_WorldGlowDrawTriangle, Gfx_WorldGlowDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle, Gfx_WorldWaveProjectQuad, Gfx_WorldWaveDrawQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldSwaySetup, Gfx_WorldSway, Gfx_WorldSwayProjectTriangle, Gfx_WorldSwayDrawTriangle, Gfx_WorldSwayProjectQuad)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldSwayDrawQuad, Gfx_WorldLightSetup, Gfx_WorldLightLinkOwn, Gfx_WorldLightLink, Gfx_WorldLightProjectTriangle)
+HANDWRITTEN_PARTS(Gfx_DrawWorlds, Gfx_WorldLightProjectQuad, Gfx_WorldLightWalk)
 EQUIV_RUNS(Gfx_DrawWorlds, func_80042FA8, func_80042FD0, func_80043074, func_80043090, func_80043110)
-EQUIV_RUNS(Gfx_DrawWorlds, func_80043118, func_80043270, func_800433A4, func_800435F4, func_80043658)
+EQUIV_RUNS(Gfx_DrawWorlds, func_80043118, func_80043270, func_800433A4, func_800435F4, Gfx_MorphOpenStreams)
 EQUIV_RUNS(Gfx_DrawWorlds, func_800436C8, func_800436F4, func_80043750, func_80043764, func_80043778)
 EQUIV_RUNS(Gfx_DrawWorlds, func_8004378C, func_8004379C, func_800437BC, func_800437D8, func_800437F4)
 EQUIV_RUNS(Gfx_DrawWorlds, func_8004400C, func_80044410, func_800444BC, func_800445B8, Gfx_DrawStreaks)
@@ -3794,7 +3794,7 @@ void Gfx_DrawWorlds(u16 *list, GfxFrame *frame, WorldScene *scene, s32 clock) {
     scratch->draw_quad = scene->draw_quad;
     scene->setup(scene);
     for (word = 0; word < (s32)(sizeof(scratch->depth_shifts) / sizeof(u32)); word++) {
-        ((u32 *)scratch->depth_shifts)[word] = ((u32 *)D_8005C724)[word];
+        ((u32 *)scratch->depth_shifts)[word] = ((u32 *)g_WorldDepthShifts)[word];
     }
     pass.next = (u32 *)frame->next_primitive;
     pass.ot = frame->ot;
@@ -4733,10 +4733,10 @@ EQUIV_WORDS(Gfx_DrawObjects, 0, 4, func_80044594)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 4, func_800445B8)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 4, func_800446F0)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 4, func_800447DC)
-EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_8003DD0C, func_8003E360)
-EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_8003DD0C, func_8003F410)
-EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_8003DD0C, func_80044830)
-EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_8003DD0C, func_8004380C)
+EQUIV_WORDS(Gfx_DrawObjects, 0, 8, Gfx_WorldDefaultSetup, func_8003E360)
+EQUIV_WORDS(Gfx_DrawObjects, 0, 8, Gfx_WorldDefaultSetup, func_8003F410)
+EQUIV_WORDS(Gfx_DrawObjects, 0, 8, Gfx_WorldDefaultSetup, func_80044830)
+EQUIV_WORDS(Gfx_DrawObjects, 0, 8, Gfx_WorldDefaultSetup, func_8004380C)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_800432F4, func_8003FF14)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_800432F4, func_80040FC4)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_80043310, func_8003E128)
@@ -4771,22 +4771,22 @@ HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80041784, func_800417B0, func_80041B80, 
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80041E50, func_80042FA8, func_80042FD0, func_80043074, func_80043090)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80043110, func_80043118, func_80043270, func_800432F4, func_80043310)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80043324, func_80043374, func_800433A4, func_800434EC, func_80043504)
-HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8004351C, func_80043554, func_80043594, func_800435F4, func_80043658)
+HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8004351C, func_80043554, func_80043594, func_800435F4, Gfx_MorphOpenStreams)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_800436C8, func_800436F4, func_80043750, func_80043764, func_80043778)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8004378C, func_8004379C, func_800437BC, func_800437D8, func_800437F4)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8004380C, func_800443EC, func_80044410, func_80044434, func_80044468)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_800444BC, func_800444E0, func_80044534, func_80044558, func_80044594)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_800445B8, func_800446F0, func_800447DC, func_80044830, func_800454A4)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80045878)
-HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8003DD0C)
-EQUIV_RUNS(Gfx_DrawObjects, func_8003EAD4, func_80041A78, Gfx_DrawWorlds, func_80042420, func_80042548)
-EQUIV_RUNS(Gfx_DrawObjects, func_80042698, func_800426A0, func_80042818, func_8004299C, func_800429D0)
-EQUIV_RUNS(Gfx_DrawObjects, func_80042AB8, func_80042B44, func_80042B7C, func_80042C2C, func_80042C70)
-EQUIV_RUNS(Gfx_DrawObjects, func_80042D10, func_80042E84, func_80042F08, func_8004399C, func_800439D4)
-EQUIV_RUNS(Gfx_DrawObjects, func_80043A84, func_80043B5C, func_80043B74, func_80043C2C, func_80043C48)
-EQUIV_RUNS(Gfx_DrawObjects, func_80043D34, func_80043D54, func_80043D84, func_80043EA0, func_8004400C)
-EQUIV_RUNS(Gfx_DrawObjects, func_80044178, func_8004427C, func_80044334, func_80044980, func_800449B0)
-EQUIV_RUNS(Gfx_DrawObjects, func_80044A04, func_80044A70, func_80044BB4, func_80044E48, func_80044EC0)
+HANDWRITTEN_PARTS(Gfx_DrawObjects, Gfx_WorldDefaultSetup)
+EQUIV_RUNS(Gfx_DrawObjects, func_8003EAD4, func_80041A78, Gfx_DrawWorlds, Gfx_WorldDefaultProjectTriangle, Gfx_WorldDefaultDrawTriangle)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldDefaultProjectQuadKeepFirst, Gfx_WorldDefaultProjectQuad, Gfx_WorldDefaultDrawQuad, Gfx_WorldSwaySetup, Gfx_WorldSway)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldSwayProjectTriangle, Gfx_WorldSwayDrawTriangle, Gfx_WorldSwayProjectQuad, Gfx_WorldSwayDrawQuad, Gfx_WorldLampSetup)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldLampCorner, Gfx_WorldLampDrawTriangle, Gfx_WorldLampDrawQuad, Gfx_WorldDepthFogSetup, Gfx_WorldDepthFogDrawTriangle)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldDepthFogDrawQuad, Gfx_WorldWaveSetup, Gfx_WorldWaveProjectTriangle, Gfx_WorldWaveDrawTriangle, Gfx_WorldWaveProjectQuad)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldWaveDrawQuad, Gfx_WorldPulseSetup, Gfx_WorldPulseDrawTriangle, Gfx_WorldPulseDrawQuad, func_8004400C)
+EQUIV_RUNS(Gfx_DrawObjects, func_80044178, func_8004427C, func_80044334, Gfx_WorldTintSetup, Gfx_WorldTintDrawTriangle)
+EQUIV_RUNS(Gfx_DrawObjects, Gfx_WorldTintDrawQuad, Gfx_WorldGlowSetup, Gfx_WorldGlowLight, Gfx_WorldGlowDrawTriangle, Gfx_WorldGlowDrawQuad)
 EQUIV_RUNS(Gfx_DrawObjects, Gfx_DrawStreaks, func_80045218)
 
 /* ---- Models (kind 1): triangle strips of a frame's vertices ---- */
