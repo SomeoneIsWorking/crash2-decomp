@@ -10,7 +10,7 @@ extern void *D_8005F38C;
 extern void *D_8005F3D8;
 extern s32 D_80060944;
 extern void *D_80063454;
-extern s32 D_8006CBF0;
+extern s32 g_PadOptions;
 extern s32 D_8006CC00;
 extern s32 D_8006CC84;
 extern s32 D_8006CD14;
@@ -39,5 +39,5 @@ void func_8002FCF8(void) {
     D_8006CC84 = -1;
     func_8002F6C8(D_8005F3D8 + 0x10, temp_a1, temp_a2, temp_a3);
     D_8006CC00 = 0;
-    D_8006CBF0 = 0;
+    g_PadOptions = 0;
 }

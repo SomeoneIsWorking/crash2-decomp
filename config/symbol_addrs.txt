@@ -1404,6 +1404,12 @@ Snd_SetSfxVolume = 0x800325D0; // type:func
 // stores a volume and, while the sequence plays, applies it to each of the SEPs Snd_LoadSequence opened with SsSepOpen (the SDK's func_80056760 with the access number and each index); Snd_Update calls it from g_MusicVolume
 Snd_SetMusicVolume = 0x80033C84; // type:func
 
+// the options the pads follow: bit 0 the jetpack's PAD setting (set DIRECT, clear FLIGHT) of the pause menu's options; GOOL global 32, saved with the game, cleared by Sys_InitGame
+g_PadOptions = 0x8006CBF0;
+
+// the pause menu's STEREO/MONO: Snd_PanVolume gives both sides one volume while it is not 0; GOOL global 33 (256 for MONO), saved with the game, cleared by Sys_InitGame
+g_MonoSound = 0x8006CBF4;
+
 // the sound effects' volume: Snd_Update passes it to Snd_SetSfxVolume when it changes, and Snd_PlaySound plays nothing while it is 0
 g_SfxVolume = 0x8006CBF8;
 

@@ -37,7 +37,7 @@ extern Unk8002FCF8Holder *D_8005F38C;
 #define BLOCK ((Unk8002FCF8Block *)D_8005F3D8)
 extern s32 D_80060944;
 extern Unk8002FCF8Cam *D_80063454;
-extern s32 D_8006CBF0;
+extern s32 g_PadOptions;
 extern s32 D_8006CC00;
 extern s32 D_8006CC84;
 
@@ -70,5 +70,5 @@ void func_8002FCF8(void) {
     D_8006CC84 = NO_ENTRY;
     func_8002F6C8(BLOCK->unk_0010);
     D_8006CC00 = 0;
-    D_8006CBF0 = 0;
+    g_PadOptions = 0;
 }

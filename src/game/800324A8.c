@@ -114,7 +114,7 @@ s32 Snd_SetReverb(s32 arg0, s16 arg1, s16 arg2, s32 arg3, s32 arg4) {
 #ifdef NON_MATCHING
 s16 D_8005F2E4;
 s16 D_8005F2E6;
-extern s32 D_8006CBF4;
+extern s32 g_MonoSound;
 
 s16 *Snd_PanVolume(s32 *arg0, s32 arg1) {
     s32 x;
@@ -135,7 +135,7 @@ s16 *Snd_PanVolume(s32 *arg0, s32 arg1) {
     a = Math_Cos(ratan2(y, x)) + 0x1000;
     lo = (arg1 << 15) / d;
     hi = lo;
-    if (D_8006CBF4 == 0) {
+    if (g_MonoSound == 0) {
         lo = (lo + lo * (0x2000 - a)) >> 11;
         hi = (hi + hi * a) >> 11;
     }

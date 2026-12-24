@@ -5,7 +5,7 @@
 s32 func_8003BEA8(s32, s32);
 s16 D_8005F2E4;
 s16 D_8005F2E6;
-extern s32 D_8006CBF4;
+extern s32 g_MonoSound;
 
 s16 *func_8003264C(s32 *arg0, s32 arg1) {
     s32 x;
@@ -26,7 +26,7 @@ s16 *func_8003264C(s32 *arg0, s32 arg1) {
     a = func_8003D360(ratan2(y, x)) + 0x1000;
     lo = (arg1 << 15) / d;
     hi = lo;
-    if (D_8006CBF4 == 0) {
+    if (g_MonoSound == 0) {
         lo = (lo + lo * (0x2000 - a)) >> 11;
         hi = (hi + hi * a) >> 11;
     }

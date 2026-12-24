@@ -92,7 +92,7 @@ extern GoolObject *g_Player;
 #define BLOCK ((Unk8002FCF8Block *)g_DemoBlock)
 extern s32 D_80060944;
 extern GfxFrame *g_DrawBuffer;
-extern s32 D_8006CBF0;
+extern s32 g_PadOptions;
 extern s32 D_8006CC00;
 extern s32 D_8006CC84;
 
@@ -125,7 +125,7 @@ void Input_StartPlayback(void) {
     D_8006CC84 = NO_ENTRY;
     Sys_LoadCheckpoint(BLOCK->unk_0010);
     D_8006CC00 = 0;
-    D_8006CBF0 = 0;
+    g_PadOptions = 0;
 }
 #else
 INCLUDE_ASM("asm/nonmatchings/game/8002FB84", Input_StartPlayback);
