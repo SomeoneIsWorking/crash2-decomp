@@ -50,7 +50,7 @@ extern s32 D_8005B75C[];
 extern s32 D_8005B760[];
 extern s32 D_8005B770;
 extern char D_80041E50[];
-extern void func_80041D14(void);
+extern void Gfx_ObjectBoxTest(void);
 
 void func_8001ABF8(u8 *arg0, void *arg1) {
     u8 *list = D_80063458;
@@ -183,7 +183,7 @@ void func_8001ABF8(u8 *arg0, void *arg1) {
         if (FLD(s32, arg0, 0xAC) & 0x40000) {
             FLD(char *, prim, 0x1C) = D_80041E50;
         } else {
-            FLD(void *, prim, 0x1C) = (void *)func_80041D14;
+            FLD(void *, prim, 0x1C) = (void *)Gfx_ObjectBoxTest;
         }
         if (mode == 0) {
             mode = D_80062ACC;

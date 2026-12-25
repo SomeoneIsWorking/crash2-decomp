@@ -4504,7 +4504,7 @@ static s32 corners_on_screen(s32 first) {
 
 /* Drawn when a corner of the frame's box is on the screen: the corners projected three at a time, the first on
  * screen ending the test */
-s32 func_80041D14(DrawPass *pass) {
+s32 Gfx_ObjectBoxTest(DrawPass *pass) {
     DrawScratch *scratch = DRAW_SCRATCH;
     u32 corner = scratch->box_xy;
     s32 z = scratch->box_z;
@@ -4752,7 +4752,7 @@ EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_80043324, func_80040FC4)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_80043374, func_80044830)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_80043310, func_8003E118)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 8, func_80043310, func_8003F1C8)
-EQUIV_WORDS(Gfx_DrawObjects, 0, 0x1C, func_80041D14)
+EQUIV_WORDS(Gfx_DrawObjects, 0, 0x1C, Gfx_ObjectBoxTest)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 0x1C, func_80041E50)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 0x20, func_80043554, func_8003EBC4)
 EQUIV_WORDS(Gfx_DrawObjects, 0, 0x20, func_80043504, func_80040B44)
@@ -4767,7 +4767,7 @@ HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8003ED14, func_8003F1C8, func_8003F1D8, 
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8003F988, func_8003F9EC, func_8003FB24, func_8003FB84, func_8003FD14)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_8003FF14, func_80040168, func_8004075C, func_80040948, func_80040B44)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80040D14, func_80040FC4, func_80041218, func_80041600, func_8004164C)
-HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80041784, func_800417B0, func_80041B80, func_80041D14, func_80041E20)
+HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80041784, func_800417B0, func_80041B80, Gfx_ObjectBoxTest, func_80041E20)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80041E50, func_80042FA8, func_80042FD0, func_80043074, func_80043090)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80043110, func_80043118, func_80043270, func_800432F4, func_80043310)
 HANDWRITTEN_PARTS(Gfx_DrawObjects, func_80043324, func_80043374, func_800433A4, func_800434EC, func_80043504)

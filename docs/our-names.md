@@ -12,7 +12,7 @@ are in `docs/notes/world-renderer.md`.
 
 | address | name | basis |
 |---|---|---|
-| `0x80041D14` | `Gfx_ObjectBoxTest` | the test the object drawers call with `jalr $t8`: whether one of a model's eight box corners is on the screen (docs/notes/screen-culls.md); a label |
+| `0x80041D14` | `Gfx_ObjectBoxTest` | the test the object drawers call with `jalr $t8`: whether one of a model's eight box corners is on the screen (docs/notes/screen-culls.md) |
 | `0x80011E90` | `Sys_AfterFrame` | empty (jr ra): Sys_MainLoop calls it after Gfx_EndFrame, the last call of each pass |
 | `0x8005F3EC` | `g_LevelId` | the running level: Nsf_OpenLevel stores its level argument here, and the C compares it with single levels (0x28 for the PAL picture, 2 for the warp room) |
 | `0x8006CD7C` | `g_SpawnIndex` | the spawn point the level starts the player at: func_8001F9C4 clamps it to the spawn count, func_80019098 reads its row of g_LevelHeader (docs/notes/spawn-index.md) |

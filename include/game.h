@@ -367,7 +367,7 @@ void *func_8003DA00(s32, void *, s32);
 void Gfx_DrawObjects();
 void func_8003EAD4(s32 *, s32 *, s32, void *, s32, s32);
 s32 func_80041A78(s32);
-s32 func_80041D14();
+s32 Gfx_ObjectBoxTest();
 s32 func_80041E50();
 void Gfx_WorldDefaultProjectTriangle(WorldPass *);
 void Gfx_WorldDefaultDrawTriangle(WorldPass *);

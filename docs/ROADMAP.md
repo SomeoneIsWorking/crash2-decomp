@@ -529,7 +529,7 @@ functions equivalent, `Sys_Memcpy`'s four tails counted.
 
 Looked at and left in assembly: `func_8003D040` (a box query over records whose sizes come from headers; a box before
 any header uses sizes left in `$s4`-`$t9` by its caller, 1 trial in 2,000, so it waits for the records' producer, likely
-`Zone_QueryOctree`); `Gfx_DrawObjects` and `func_80041D14` (a driver calling renderers with `$v1`, `$fp` and `$gp` set,
+`Zone_QueryOctree`); `Gfx_DrawObjects` and `Gfx_ObjectBoxTest` (a driver calling renderers with `$v1`, `$fp` and `$gp` set,
 and a callback stored for one); `func_8003EAD4` (a second entry, `D_8003EBC4`, in its middle, which `func_8003FD14` and
 the renderers' table at 0x8005B6EC reach). The GOOL interpreter (`Gool_Interpret` and 10 routines, 0x1128 bytes) holds
 its opcode handlers as labels the data's opcode table points to, the table `Gfx_WorldDefaultDrawQuad` also reads as bytes.

@@ -574,7 +574,7 @@ void Gfx_QueueObject(u8 *arg0, void *arg1) {
         if (OBJ(arg0)->status_b & 0x40000) {
             PKT(prim)->kind.model.visible = (DrawTest)func_80041E50;
         } else {
-            PKT(prim)->kind.model.visible = (DrawTest)func_80041D14;
+            PKT(prim)->kind.model.visible = (DrawTest)Gfx_ObjectBoxTest;
         }
         if (mode == 0) {
             mode = D_80062ACC;
