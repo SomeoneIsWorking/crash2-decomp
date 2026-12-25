@@ -1136,6 +1136,7 @@ g_ObjLists = 0x8006CB18;
 g_ObjFreeList = 0x8006CB58;
 
 // the GOOL global variables: func_80019F08 stores their base at 0x1F800058, which the GVAR and GVAW opcodes' handlers (0x1F, 0x20) read, as Crash2Recomp's notes say
+g_WaveHeights = 0x8005F4AC; // size:0x40
 g_GoolGlobals = 0x8006CB70;
 
 // the 79 entries the interpreter at 0x8003A014 jumps through by opcode (word >> 24) via 0x1F80005C; func_80019F08 copies it to the scratchpad, as Crash2Recomp's notes say

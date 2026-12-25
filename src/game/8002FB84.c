@@ -7,7 +7,7 @@ s32 D_8005F214 = 0x7F;
 
 #ifdef NON_MATCHING
 extern s32 g_Paused;
-extern s32 D_8005F4AC[16];
+extern s32 g_WaveHeights[16];
 
 void func_8002FB84(s32 i) {
     s32 *p;
@@ -16,22 +16,22 @@ void func_8002FB84(s32 i) {
     if (i != 0) {
         i = 0;
         do {
-            D_8005F4AC[i] = ((D_8005F214 + 1) / 8) * i - D_8005F214;
+            g_WaveHeights[i] = ((D_8005F214 + 1) / 8) * i - D_8005F214;
             i++;
         } while (i < 16);
         return;
     }
     if (g_Paused == 0) {
         do {
-            D_8005F4AC[i] += D_8005F210;
-            if (D_8005F214 < D_8005F4AC[i]) {
-                D_8005F4AC[i] = -D_8005F214 + 1;
+            g_WaveHeights[i] += D_8005F210;
+            if (D_8005F214 < g_WaveHeights[i]) {
+                g_WaveHeights[i] = -D_8005F214 + 1;
             }
             i++;
         } while (i < 16);
         i = 0;
     }
-    p = D_8005F4AC;
+    p = g_WaveHeights;
     do {
         v = *p;
         if (v < 0) {
