@@ -469,6 +469,7 @@ D_8005F288 = 0x8005F288; // size:0x6
 // incremented by the handler func_80015614 attaches with OpenEvent to root counter 2's interrupt, set by SetRCnt to a target of 0x1000
 g_TimerTicks = 0x8003BEA4; // splat type:s32
 // world renderer (docs/notes/world-renderer.md): the triangle projector of the default mode
+Gfx_ObjectBoxTest = 0x80041D14; // type:label
 Gfx_WorldDefaultProjectTriangle = 0x80042420; // type:func
 // world renderer (docs/notes/world-renderer.md): the triangle drawer of the default mode
 Gfx_WorldDefaultDrawTriangle = 0x80042548; // type:func
